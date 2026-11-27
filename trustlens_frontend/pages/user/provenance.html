@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Provenance Explorer – TrustLens</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Cytoscape.js for Provenance Graph Visualization -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"></script>
+</head>
+<body>
+
+  <div class="mobile-nav-backdrop"></div>
+
+  <div class="app-shell">
+    
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="d-flex items-center gap-2 brand-link">
+          <img src="../../assets/logo/trustlens-icon.svg" alt="TrustLens" style="height:32px;width:32px;" />
+          <span class="sidebar-brand-text font-bold text-base">Trust<span class="text-teal">Lens</span></span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar collapse">
+          <i data-lucide="chevron-left" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-heading">Investigation Workspaces</div>
+        <a href="overview.html" class="sidebar-nav-item">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="sidebar-nav-text">Overview</span>
+        </a>
+        <a href="investigation.html" class="sidebar-nav-item">
+          <i data-lucide="scan"></i>
+          <span class="sidebar-nav-text">New Investigation</span>
+        </a>
+        <a href="image-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="image"></i>
+          <span class="sidebar-nav-text">Image Analysis</span>
+        </a>
+        <a href="video-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="film"></i>
+          <span class="sidebar-nav-text">Video Analysis</span>
+        </a>
+        <a href="document-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="file-check-2"></i>
+          <span class="sidebar-nav-text">Document Analysis</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Evidence &amp; Provenance</div>
+        <a href="source-discovery.html" class="sidebar-nav-item">
+          <i data-lucide="globe"></i>
+          <span class="sidebar-nav-text">Source Discovery</span>
+        </a>
+        <a href="reference-comparison.html" class="sidebar-nav-item">
+          <i data-lucide="split"></i>
+          <span class="sidebar-nav-text">Reference Comparison</span>
+        </a>
+        <a href="provenance.html" class="sidebar-nav-item active">
+          <i data-lucide="git-branch"></i>
+          <span class="sidebar-nav-text">Provenance Explorer</span>
+        </a>
+        <a href="registry.html" class="sidebar-nav-item">
+          <i data-lucide="database"></i>
+          <span class="sidebar-nav-text">Trusted Registry</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Audits &amp; Intelligence</div>
+        <a href="history.html" class="sidebar-nav-item">
+          <i data-lucide="history"></i>
+          <span class="sidebar-nav-text">Investigation History</span>
+        </a>
+        <a href="reports.html" class="sidebar-nav-item">
+          <i data-lucide="file-text"></i>
+          <span class="sidebar-nav-text">Reports</span>
+        </a>
+        <a href="assistant.html" class="sidebar-nav-item">
+          <i data-lucide="bot"></i>
+          <span class="sidebar-nav-text">AI Assistant</span>
+        </a>
+        <a href="notifications.html" class="sidebar-nav-item">
+          <i data-lucide="bell"></i>
+          <span class="sidebar-nav-text">Notifications</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Account</div>
+        <a href="settings.html" class="sidebar-nav-item">
+          <i data-lucide="settings"></i>
+          <span class="sidebar-nav-text">Settings</span>
+        </a>
+        <a href="help.html" class="sidebar-nav-item">
+          <i data-lucide="help-circle"></i>
+          <span class="sidebar-nav-text">Help &amp; Support</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../auth/login.html" class="sidebar-nav-item w-100 text-danger">
+          <i data-lucide="log-out"></i>
+          <span class="sidebar-nav-text">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-action-btn d-none mobile-menu-toggle" id="mobileSidebarToggle" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumbs">
+            <span>Workspace</span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-active">Provenance Explorer</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="user-profile-menu">
+            <div class="user-avatar">TL</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Interactive Provenance Graph Explorer</h1>
+            <p class="page-subtitle">Visualize origin inceptions, cryptographic modifications, actors, and attestation events.</p>
+          </div>
+          <div class="page-actions">
+            <div class="d-flex items-center gap-2">
+              <input type="text" id="assetIdQuery" class="form-control form-control-sm" placeholder="Enter Asset ID or SHA-256..." style="width:240px;" />
+              <button type="button" class="btn btn-primary btn-sm" id="btnLoadGraph">
+                <i data-lucide="search"></i> Load Chain
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Provenance Graph Viewer & Inspector Grid (Section 17) -->
+        <div class="row g-4">
+          
+          <!-- Cytoscape Graph Container -->
+          <div class="col-lg-8">
+            <div class="card p-0 overflow-hidden" style="position:relative;">
+              
+              <!-- Toolbar -->
+              <div class="graph-controls-toolbar">
+                <button type="button" class="btn btn-outline btn-icon btn-sm" id="btnGraphZoomIn" title="Zoom In"><i data-lucide="zoom-in"></i></button>
+                <button type="button" class="btn btn-outline btn-icon btn-sm" id="btnGraphZoomOut" title="Zoom Out"><i data-lucide="zoom-out"></i></button>
+                <button type="button" class="btn btn-outline btn-icon btn-sm" id="btnGraphFit" title="Fit to Viewport"><i data-lucide="maximize"></i></button>
+              </div>
+
+              <!-- Cytoscape Container -->
+              <div class="provenance-graph-wrapper">
+                <div id="cy-container"></div>
+              </div>
+            </div>
+
+            <!-- Legend of Provenance Node Types -->
+            <div class="card p-3 mt-4">
+              <div class="d-flex items-center justify-between text-xs flex-wrap gap-2">
+                <span class="d-flex items-center gap-1"><span style="width:12px;height:12px;background:#064E3B;border-radius:50%;display:inline-block;border:1px solid #2DD4BF;"></span> Original Source</span>
+                <span class="d-flex items-center gap-1"><span style="width:12px;height:12px;background:#0B1729;border-radius:50%;display:inline-block;border:1px solid #0D9488;"></span> Digital Asset</span>
+                <span class="d-flex items-center gap-1"><span style="width:12px;height:12px;background:#78350F;border-radius:50%;display:inline-block;border:1px solid #D97706;"></span> Modification</span>
+                <span class="d-flex items-center gap-1"><span style="width:12px;height:12px;background:#065F46;border-radius:50%;display:inline-block;border:1px solid #059669;"></span> Digital Signature</span>
+                <span class="d-flex items-center gap-1"><span style="width:12px;height:12px;background:#142C49;border-radius:50%;display:inline-block;border:1px solid #2DD4BF;"></span> Verification Event</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Node Details Inspector Panel -->
+          <div class="col-lg-4">
+            <div id="provenanceNodeDetails">
+              <div class="card p-5 text-center">
+                <div class="empty-state-icon" style="width:44px;height:44px;margin:0 auto 12px;">
+                  <i data-lucide="mouse-pointer-click"></i>
+                </div>
+                <h3 class="font-bold text-sm mb-1">Select a Node</h3>
+                <p class="text-xs text-muted mb-0">Click any entity in the provenance graph above to inspect cryptographic hashes, actors, timestamps, and transformation evidence.</p>
+              </div>
+            </div>
+
+            <!-- Version Timeline Panel -->
+            <div class="card p-4 mt-4">
+              <h4 class="font-bold text-sm mb-3 d-flex items-center gap-2">
+                <i data-lucide="git-commit" class="text-teal"></i> Version History
+              </h4>
+              <div id="versionTimelineContainer" class="text-xs text-muted">
+                No active asset chain selected. Enter an asset ID or load an investigation result.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SidebarController } from '../../js/components/sidebar.js';
+    import { NavbarController } from '../../js/components/navbar.js';
+    import { ProvenanceGraphComponent } from '../../js/components/provenance-graph.js';
+    import { apiClient } from '../../js/core/api-client.js';
+    import { API_ENDPOINTS } from '../../js/config/api-endpoints.js';
+    import { Toast } from '../../js/components/toast.js';
+
+    new SidebarController();
+    new NavbarController();
+
+    const graph = new ProvenanceGraphComponent({
+      containerSelector: '#cy-container',
+      detailsPanelSelector: '#provenanceNodeDetails'
+    });
+
+    // Toolbar Bindings
+    document.querySelector('#btnGraphZoomIn').addEventListener('click', () => graph.zoomIn());
+    document.querySelector('#btnGraphZoomOut').addEventListener('click', () => graph.zoomOut());
+    document.querySelector('#btnGraphFit').addEventListener('click', () => graph.fit());
+
+    // Initial render with empty state
+    graph.render(null);
+
+    const assetInput = document.querySelector('#assetIdQuery');
+    const loadBtn = document.querySelector('#btnLoadGraph');
+    const versionContainer = document.querySelector('#versionTimelineContainer');
+
+    async function loadAssetProvenance(assetId) {
+      if (!assetId) {
+        Toast.error('Please enter an Asset ID.');
+        return;
+      }
+
+      loadBtn.disabled = true;
+      loadBtn.textContent = 'Loading...';
+
+      try {
+        const graphData = await apiClient.get(API_ENDPOINTS.PROVENANCE.GRAPH(assetId));
+        graph.render(graphData);
+        Toast.success('Provenance graph synchronized.');
+
+        // Load asset versions
+        try {
+          const versions = await apiClient.get(API_ENDPOINTS.ASSETS.VERSIONS(assetId));
+          const versionList = Array.isArray(versions) ? versions : (versions?.items || versions?.content || []);
+          if (versionList.length > 0) {
+            versionContainer.innerHTML = versionList.map(v => `
+              <div class="p-2 mb-2" style="background:var(--color-surface-subtle);border-radius:var(--radius-sm);">
+                <div class="d-flex justify-between font-bold mb-1">
+                  <span>Version ${v.versionNumber || 1}</span>
+                  <span class="text-muted">${v.createdAt ? new Date(v.createdAt).toLocaleDateString() : ''}</span>
+                </div>
+                <div class="text-xs font-mono text-muted" style="word-break:break-all;">Hash: ${(v.sha256Hash || '—').substring(0, 20)}...</div>
+                ${v.changeSummary ? `<div class="text-xs text-secondary mt-1">${v.changeSummary}</div>` : ''}
+              </div>
+            `).join('');
+          } else {
+            versionContainer.innerHTML = '<span class="text-muted">Primary version 1 active. No prior revisions recorded.</span>';
+          }
+        } catch (_) {
+          versionContainer.innerHTML = '<span class="text-muted">Primary version 1 active.</span>';
+        }
+
+      } catch (err) {
+        graph.render(null);
+        Toast.error(err.message || 'Asset not found or has no recorded provenance.');
+        versionContainer.innerHTML = '<span class="text-danger">Asset not found.</span>';
+      } finally {
+        loadBtn.disabled = false;
+        loadBtn.innerHTML = '<i data-lucide="search"></i> Load Chain';
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      }
+    }
+
+    loadBtn.addEventListener('click', () => {
+      loadAssetProvenance(assetInput.value.trim());
+    });
+
+    // Auto-load if query param present
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialAssetId = urlParams.get('assetId');
+    if (initialAssetId) {
+      assetInput.value = initialAssetId;
+      loadAssetProvenance(initialAssetId);
+    }
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

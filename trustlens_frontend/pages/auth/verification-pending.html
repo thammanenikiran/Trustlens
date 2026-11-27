@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verification Pending – TrustLens</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 50% 10%, rgba(13, 148, 136, 0.08) 0%, transparent 60%), var(--color-bg);padding:var(--space-6) 0;">
+
+  <div class="container" style="max-width:480px;">
+    <div class="text-center mb-6">
+      <a href="../../index.html" class="d-inline-flex items-center gap-2 mb-2">
+        <img src="../../assets/logo/trustlens-logo.svg" alt="TrustLens" style="height:42px;" />
+      </a>
+      <p class="text-xs text-secondary">Account Verification Pending</p>
+    </div>
+
+    <div class="card p-6 text-center" style="box-shadow:var(--shadow-lg);">
+      <div class="empty-state-icon mb-3" style="width:52px;height:52px;margin:0 auto;color:var(--color-primary-teal);background:var(--color-teal-50);">
+        <i data-lucide="mail"></i>
+      </div>
+      <h2 class="text-xl font-bold mb-2">Check Your Email</h2>
+      <p class="text-sm text-secondary mb-4 leading-relaxed">
+        We have dispatched an activation link to <strong id="userEmailPlaceholder" class="text-primary">your registered email address</strong>. Please follow the link to activate your forensic investigation workspace.
+      </p>
+
+      <div class="alert alert-info text-xs mb-4 text-left">
+        <i data-lucide="info" style="flex-shrink:0;"></i>
+        <div>
+          Institutional issuer accounts undergo administrative credential validation by our security compliance registry prior to full issuance authorization.
+        </div>
+      </div>
+
+      <div class="d-flex justify-center gap-3">
+        <a href="login.html" class="btn btn-primary btn-sm">Proceed to Sign In</a>
+        <button type="button" id="btnResend" class="btn btn-outline btn-sm">Resend Link</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { Toast } from '../../js/components/toast.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const email = params.get('email');
+    if (email) {
+      document.querySelector('#userEmailPlaceholder').textContent = email;
+    }
+
+    document.querySelector('#btnResend').addEventListener('click', () => {
+      Toast.info('Verification dispatch requested. Awaiting backend confirmation.');
+    });
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

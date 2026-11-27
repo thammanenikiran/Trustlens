@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investigation Reports – TrustLens</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="mobile-nav-backdrop"></div>
+
+  <div class="app-shell">
+    
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="d-flex items-center gap-2 brand-link">
+          <img src="../../assets/logo/trustlens-icon.svg" alt="TrustLens" style="height:32px;width:32px;" />
+          <span class="sidebar-brand-text font-bold text-base">Trust<span class="text-teal">Lens</span></span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar collapse">
+          <i data-lucide="chevron-left" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-heading">Investigation Workspaces</div>
+        <a href="overview.html" class="sidebar-nav-item">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="sidebar-nav-text">Overview</span>
+        </a>
+        <a href="investigation.html" class="sidebar-nav-item">
+          <i data-lucide="scan"></i>
+          <span class="sidebar-nav-text">New Investigation</span>
+        </a>
+        <a href="image-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="image"></i>
+          <span class="sidebar-nav-text">Image Analysis</span>
+        </a>
+        <a href="video-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="film"></i>
+          <span class="sidebar-nav-text">Video Analysis</span>
+        </a>
+        <a href="document-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="file-check-2"></i>
+          <span class="sidebar-nav-text">Document Analysis</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Evidence &amp; Provenance</div>
+        <a href="source-discovery.html" class="sidebar-nav-item">
+          <i data-lucide="globe"></i>
+          <span class="sidebar-nav-text">Source Discovery</span>
+        </a>
+        <a href="reference-comparison.html" class="sidebar-nav-item">
+          <i data-lucide="split"></i>
+          <span class="sidebar-nav-text">Reference Comparison</span>
+        </a>
+        <a href="provenance.html" class="sidebar-nav-item">
+          <i data-lucide="git-branch"></i>
+          <span class="sidebar-nav-text">Provenance Explorer</span>
+        </a>
+        <a href="registry.html" class="sidebar-nav-item">
+          <i data-lucide="database"></i>
+          <span class="sidebar-nav-text">Trusted Registry</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Audits &amp; Intelligence</div>
+        <a href="history.html" class="sidebar-nav-item">
+          <i data-lucide="history"></i>
+          <span class="sidebar-nav-text">Investigation History</span>
+        </a>
+        <a href="reports.html" class="sidebar-nav-item active">
+          <i data-lucide="file-text"></i>
+          <span class="sidebar-nav-text">Reports</span>
+        </a>
+        <a href="assistant.html" class="sidebar-nav-item">
+          <i data-lucide="bot"></i>
+          <span class="sidebar-nav-text">AI Assistant</span>
+        </a>
+        <a href="notifications.html" class="sidebar-nav-item">
+          <i data-lucide="bell"></i>
+          <span class="sidebar-nav-text">Notifications</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Account</div>
+        <a href="settings.html" class="sidebar-nav-item">
+          <i data-lucide="settings"></i>
+          <span class="sidebar-nav-text">Settings</span>
+        </a>
+        <a href="help.html" class="sidebar-nav-item">
+          <i data-lucide="help-circle"></i>
+          <span class="sidebar-nav-text">Help &amp; Support</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../auth/login.html" class="sidebar-nav-item w-100 text-danger">
+          <i data-lucide="log-out"></i>
+          <span class="sidebar-nav-text">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-action-btn d-none mobile-menu-toggle" id="mobileSidebarToggle" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumbs">
+            <span>Workspace</span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-active">Reports &amp; Formal Exports</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="user-profile-menu">
+            <div class="user-avatar">TL</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Evidence Reports &amp; Formal Exports</h1>
+            <p class="page-subtitle">Download legally defensible audit dossiers in PDF, JSON, and CSV formats.</p>
+          </div>
+        </div>
+
+        <!-- Export Hub Card (Section 21) -->
+        <div class="row g-4 mb-6">
+          <div class="col-md-4">
+            <div class="card p-5 text-center">
+              <i data-lucide="file-check-2" class="text-teal mb-3" style="width:36px;height:36px;margin:0 auto;"></i>
+              <h3 class="font-bold text-base mb-1">Audit PDF Dossier</h3>
+              <p class="text-xs text-secondary mb-4">Formatted for legal discovery, institutional review, and forensic archival.</p>
+              <button type="button" class="btn btn-primary btn-sm w-100" id="btnExportPdfAction">
+                <i data-lucide="download"></i> Generate PDF Export
+              </button>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card p-5 text-center">
+              <i data-lucide="code" class="text-teal mb-3" style="width:36px;height:36px;margin:0 auto;"></i>
+              <h3 class="font-bold text-base mb-1">Cryptographic JSON</h3>
+              <p class="text-xs text-secondary mb-4">Machine-readable C2PA manifest assertions, hashes, and EXIF attributes.</p>
+              <button type="button" class="btn btn-outline btn-sm w-100" id="btnExportJsonAction">
+                <i data-lucide="code"></i> Download JSON Manifest
+              </button>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card p-5 text-center">
+              <i data-lucide="table" class="text-teal mb-3" style="width:36px;height:36px;margin:0 auto;"></i>
+              <h3 class="font-bold text-base mb-1">Batch Audit CSV</h3>
+              <p class="text-xs text-secondary mb-4">Tabular aggregation of investigation timestamps, identifiers, and verdicts.</p>
+              <button type="button" class="btn btn-outline btn-sm w-100" id="btnExportCsvAction">
+                <i data-lucide="file-spreadsheet"></i> Export Batch CSV
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Report Generation Queue & History -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title text-sm">
+              <i data-lucide="files" class="text-teal"></i> Available Report Dossiers
+            </h3>
+          </div>
+          <div class="card-body p-0" id="reportsTableContainer">
+            <!-- Table dynamically populated or rendered with honest empty state -->
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SidebarController } from '../../js/components/sidebar.js';
+    import { NavbarController } from '../../js/components/navbar.js';
+    import { DataTableComponent } from '../../js/components/data-table.js';
+    import { apiClient } from '../../js/core/api-client.js';
+    import { API_ENDPOINTS } from '../../js/config/api-endpoints.js';
+    import { Toast } from '../../js/components/toast.js';
+
+    new SidebarController();
+    new NavbarController();
+
+    let loadedReportsList = [];
+
+    const table = new DataTableComponent({
+      containerSelector: '#reportsTableContainer',
+      columns: [
+        { label: 'Investigation Ref', render: (row) => `<strong>${row.title || 'Untitled Investigation'}</strong><div class="text-xs text-muted font-mono">${row.id}</div>` },
+        { label: 'Category', render: (row) => `<span class="badge badge-unverified">${row.contentCategory || 'IMAGE'}</span>` },
+        { label: 'Assessment', render: (row) => {
+          const assess = row.authenticityAssessment || 'UNVERIFIED';
+          const badgeClass = assess.includes('VERIFIED') ? 'badge-verified' : (assess.includes('MANIPULATED') || assess.includes('SUSPICIOUS') ? 'badge-suspicious' : (assess.includes('MISMATCH') ? 'badge-mismatch' : 'badge-unverified'));
+          return `<span class="badge ${badgeClass}">${assess.replace(/_/g, ' ')}</span>`;
+        }},
+        { label: 'Status', render: (row) => `<span class="badge badge-${(row.processingStatus || 'COMPLETED').toLowerCase()}">${row.processingStatus || 'COMPLETED'}</span>` },
+        { label: 'Created At', render: (row) => row.createdAt ? new Date(row.createdAt).toLocaleDateString() : '—' },
+        { label: 'Actions', render: (row) => `
+          <div class="d-flex gap-1">
+            <a href="/api/v1/reports/${row.id}/download?format=pdf" target="_blank" class="btn btn-primary btn-sm" style="padding:2px 8px;font-size:11px;">
+              <i data-lucide="download"></i> PDF
+            </a>
+            <a href="/api/v1/reports/${row.id}/download?format=json" target="_blank" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:11px;">
+              JSON
+            </a>
+            <a href="results.html?id=${row.id}" class="btn btn-secondary btn-sm" style="padding:2px 8px;font-size:11px;">
+              Dossier
+            </a>
+          </div>
+        ` }
+      ],
+      emptyStateOptions: {
+        icon: 'file-text',
+        title: 'No Generated Reports',
+        description: 'Complete an investigation to generate formal evidence reports.',
+        actionText: 'Start New Investigation',
+        actionHref: 'investigation.html'
+      }
+    });
+
+    async function loadReports() {
+      try {
+        const res = await apiClient.get(API_ENDPOINTS.INVESTIGATIONS.LIST);
+        const items = res && (res.items || res.content) ? (res.items || res.content) : [];
+        loadedReportsList = items;
+        table.setData(items);
+      } catch (err) {
+        table.setData([]);
+      }
+    }
+
+    loadReports();
+
+    document.querySelector('#btnExportPdfAction').addEventListener('click', () => {
+      if (loadedReportsList.length === 0) {
+        Toast.warning('No investigation reports available yet. Run an investigation first.');
+        return;
+      }
+      window.open(`/api/v1/reports/${loadedReportsList[0].id}/download?format=pdf`, '_blank');
+    });
+
+    document.querySelector('#btnExportJsonAction').addEventListener('click', () => {
+      if (loadedReportsList.length === 0) {
+        Toast.warning('No investigation reports available yet. Run an investigation first.');
+        return;
+      }
+      window.open(`/api/v1/reports/${loadedReportsList[0].id}/download?format=json`, '_blank');
+    });
+
+    document.querySelector('#btnExportCsvAction').addEventListener('click', () => {
+      if (loadedReportsList.length === 0) {
+        Toast.warning('No investigation reports available yet. Run an investigation first.');
+        return;
+      }
+      window.open(`/api/v1/reports/${loadedReportsList[0].id}/download?format=csv`, '_blank');
+    });
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

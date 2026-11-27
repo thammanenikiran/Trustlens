@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Investigation Assistant – TrustLens</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="mobile-nav-backdrop"></div>
+
+  <div class="app-shell">
+    
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="d-flex items-center gap-2 brand-link">
+          <img src="../../assets/logo/trustlens-icon.svg" alt="TrustLens" style="height:32px;width:32px;" />
+          <span class="sidebar-brand-text font-bold text-base">Trust<span class="text-teal">Lens</span></span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar collapse">
+          <i data-lucide="chevron-left" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-heading">Investigation Workspaces</div>
+        <a href="overview.html" class="sidebar-nav-item">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="sidebar-nav-text">Overview</span>
+        </a>
+        <a href="investigation.html" class="sidebar-nav-item">
+          <i data-lucide="scan"></i>
+          <span class="sidebar-nav-text">New Investigation</span>
+        </a>
+        <a href="image-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="image"></i>
+          <span class="sidebar-nav-text">Image Analysis</span>
+        </a>
+        <a href="video-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="film"></i>
+          <span class="sidebar-nav-text">Video Analysis</span>
+        </a>
+        <a href="document-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="file-check-2"></i>
+          <span class="sidebar-nav-text">Document Analysis</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Evidence &amp; Provenance</div>
+        <a href="source-discovery.html" class="sidebar-nav-item">
+          <i data-lucide="globe"></i>
+          <span class="sidebar-nav-text">Source Discovery</span>
+        </a>
+        <a href="reference-comparison.html" class="sidebar-nav-item">
+          <i data-lucide="split"></i>
+          <span class="sidebar-nav-text">Reference Comparison</span>
+        </a>
+        <a href="provenance.html" class="sidebar-nav-item">
+          <i data-lucide="git-branch"></i>
+          <span class="sidebar-nav-text">Provenance Explorer</span>
+        </a>
+        <a href="registry.html" class="sidebar-nav-item">
+          <i data-lucide="database"></i>
+          <span class="sidebar-nav-text">Trusted Registry</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Audits &amp; Intelligence</div>
+        <a href="history.html" class="sidebar-nav-item">
+          <i data-lucide="history"></i>
+          <span class="sidebar-nav-text">Investigation History</span>
+        </a>
+        <a href="reports.html" class="sidebar-nav-item">
+          <i data-lucide="file-text"></i>
+          <span class="sidebar-nav-text">Reports</span>
+        </a>
+        <a href="assistant.html" class="sidebar-nav-item active">
+          <i data-lucide="bot"></i>
+          <span class="sidebar-nav-text">AI Assistant</span>
+        </a>
+        <a href="notifications.html" class="sidebar-nav-item">
+          <i data-lucide="bell"></i>
+          <span class="sidebar-nav-text">Notifications</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Account</div>
+        <a href="settings.html" class="sidebar-nav-item">
+          <i data-lucide="settings"></i>
+          <span class="sidebar-nav-text">Settings</span>
+        </a>
+        <a href="help.html" class="sidebar-nav-item">
+          <i data-lucide="help-circle"></i>
+          <span class="sidebar-nav-text">Help &amp; Support</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../auth/login.html" class="sidebar-nav-item w-100 text-danger">
+          <i data-lucide="log-out"></i>
+          <span class="sidebar-nav-text">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-action-btn d-none mobile-menu-toggle" id="mobileSidebarToggle" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumbs">
+            <span>Workspace</span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-active">AI Investigation Assistant</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="user-profile-menu">
+            <div class="user-avatar">TL</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">AI Forensic Investigation Assistant</h1>
+            <p class="page-subtitle">Natural language evidence inquiry, finding explanations, and procedural verification guidance.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="btnClearChat">
+              <i data-lucide="trash-2"></i> Clear Conversation
+            </button>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          
+          <!-- Left: Assistant Chat Stream (Section 23) -->
+          <div class="col-lg-8">
+            <div class="card d-flex flex-column" style="height:620px;">
+              
+              <!-- Context Selector Bar -->
+              <div class="card-header py-2 px-4 d-flex items-center justify-between" style="background:var(--color-surface-subtle);">
+                <div class="d-flex items-center gap-2 text-xs">
+                  <i data-lucide="layers" class="text-teal"></i>
+                  <strong>Active Investigation Context:</strong>
+                  <select id="investigationContextSelect" class="form-select form-select-sm" style="width:240px;padding:2px 8px;font-size:11px;">
+                    <option value="">General Forensic Inquiries</option>
+                  </select>
+                </div>
+                <span class="badge badge-unverified" id="aiModelBadge">FastAPI AI Agent Ready</span>
+              </div>
+
+              <!-- Message Stream -->
+              <div class="flex-grow-1 p-4 overflow-y-auto d-flex flex-column gap-3" id="chatMessageStream">
+                <!-- Service Not Connected Notice (Section 23 Strict Requirement) -->
+                <div class="alert alert-info m-0">
+                  <i data-lucide="bot" style="flex-shrink:0;"></i>
+                  <div class="text-xs">
+                    <strong>Investigation Assistant Protocol:</strong> In strict accordance with platform requirements, responses are generated solely by the authenticated backend forensic language model (<code class="font-mono">/api/v1/assistant/chat</code>). No simulated or pre-scripted chatbot responses are returned.
+                  </div>
+                </div>
+
+                <div class="card p-3" style="background:var(--color-surface-subtle);border-left:3px solid var(--color-primary-teal);">
+                  <div class="d-flex items-center gap-2 mb-1">
+                    <span class="font-bold text-xs text-teal">TrustLens Assistant</span>
+                    <span class="text-xs text-muted">System Guidance</span>
+                  </div>
+                  <p class="text-xs text-secondary m-0">
+                    Hello. I am the TrustLens Forensic AI Assistant. You may attach an ongoing investigation context and ask questions regarding observed noise patterns, C2PA claims, or institutional registry verification.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Chat Input Bar -->
+              <div class="p-3 border-top" style="border-color:var(--color-border) !important;">
+                <form id="chatForm" class="d-flex gap-2" novalidate>
+                  <input type="text" id="chatInput" class="form-control" placeholder="Ask a question (e.g. 'Why was this document flagged for layout tampering?')" required />
+                  <button type="submit" class="btn btn-primary flex-shrink-0" id="btnSendChat">
+                    <i data-lucide="send"></i> Ask
+                  </button>
+                </form>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right: Prompt Suggestions & Capability Information -->
+          <div class="col-lg-4">
+            <div class="card p-4 mb-4">
+              <h3 class="font-bold text-sm mb-3 d-flex items-center gap-2">
+                <i data-lucide="sparkles" class="text-teal"></i> Recommended Investigation Queries
+              </h3>
+              <div class="d-flex flex-column gap-2 text-xs">
+                <button type="button" class="btn btn-outline text-left p-2 prompt-suggestion-btn" style="white-space:normal;font-size:11px;">
+                  &bull; Explain the forensic evidence for this result
+                </button>
+                <button type="button" class="btn btn-outline text-left p-2 prompt-suggestion-btn" style="white-space:normal;font-size:11px;">
+                  &bull; Why was this document flagged for typography inconsistencies?
+                </button>
+                <button type="button" class="btn btn-outline text-left p-2 prompt-suggestion-btn" style="white-space:normal;font-size:11px;">
+                  &bull; Was the earliest original source discovered online?
+                </button>
+                <button type="button" class="btn btn-outline text-left p-2 prompt-suggestion-btn" style="white-space:normal;font-size:11px;">
+                  &bull; What supporting cryptographic evidence is currently missing?
+                </button>
+                <button type="button" class="btn btn-outline text-left p-2 prompt-suggestion-btn" style="white-space:normal;font-size:11px;">
+                  &bull; How can I verify this transcript with an official registrar?
+                </button>
+              </div>
+            </div>
+
+            <div class="card p-4">
+              <h4 class="font-bold text-xs uppercase text-teal mb-2">Architectural Safeguards</h4>
+              <p class="text-xs text-secondary leading-relaxed mb-0">
+                The TrustLens Assistant will never fabricate verification facts or invent source URLs. If the underlying data is inconclusive or missing, the assistant will explicitly identify the data gaps.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SidebarController } from '../../js/components/sidebar.js';
+    import { NavbarController } from '../../js/components/navbar.js';
+    import { apiClient } from '../../js/core/api-client.js';
+    import { API_ENDPOINTS } from '../../js/config/api-endpoints.js';
+    import { Toast } from '../../js/components/toast.js';
+
+    new SidebarController();
+    new NavbarController();
+
+    const stream = document.querySelector('#chatMessageStream');
+    const form = document.querySelector('#chatForm');
+    const input = document.querySelector('#chatInput');
+    const sendBtn = document.querySelector('#btnSendChat');
+    const clearBtn = document.querySelector('#btnClearChat');
+    const suggestions = document.querySelectorAll('.prompt-suggestion-btn');
+
+    suggestions.forEach(btn => {
+      btn.addEventListener('click', () => {
+        input.value = btn.textContent.replace('•', '').trim();
+        input.focus();
+      });
+    });
+
+    clearBtn.addEventListener('click', () => {
+      stream.innerHTML = `
+        <div class="alert alert-info m-0">
+          <i data-lucide="bot" style="flex-shrink:0;"></i>
+          <div class="text-xs">Conversation history cleared. Ready for next inquiry.</div>
+        </div>
+      `;
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons({ root: stream });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const question = input.value.trim();
+      if (!question) return;
+
+      // Append user message
+      const userMsgDiv = document.createElement('div');
+      userMsgDiv.className = 'card p-3 align-self-end text-right';
+      userMsgDiv.style.maxWidth = '80%';
+      userMsgDiv.style.background = 'var(--color-teal-50)';
+      userMsgDiv.innerHTML = `
+        <div class="font-bold text-xs text-teal mb-1">You</div>
+        <p class="text-xs text-primary m-0">${escapeHtml(question)}</p>
+      `;
+      stream.appendChild(userMsgDiv);
+      input.value = '';
+      stream.scrollTop = stream.scrollHeight;
+
+      sendBtn.disabled = true;
+
+      // Loading bubble
+      const loadingDiv = document.createElement('div');
+      loadingDiv.className = 'card p-3 align-self-start';
+      loadingDiv.style.maxWidth = '80%';
+      loadingDiv.innerHTML = `<span class="text-xs text-muted">Awaiting backend response...</span>`;
+      stream.appendChild(loadingDiv);
+      stream.scrollTop = stream.scrollHeight;
+
+      try {
+        const response = await apiClient.post(API_ENDPOINTS.ASSISTANT.CHAT, {
+          message: question,
+          contextId: document.querySelector('#investigationContextSelect').value || null
+        });
+
+        loadingDiv.innerHTML = `
+          <div class="font-bold text-xs text-teal mb-1">TrustLens Assistant</div>
+          <p class="text-xs text-secondary m-0">${escapeHtml(response.reply || 'No message content.')}</p>
+        `;
+      } catch (err) {
+        // Honest unavailable state (Section 23 Strict Requirement)
+        loadingDiv.className = 'card p-3 align-self-start border-danger';
+        loadingDiv.innerHTML = `
+          <div class="font-bold text-xs text-danger mb-1">Service Not Connected</div>
+          <p class="text-xs text-danger m-0">
+            ${err.message || 'The AI investigation backend is currently offline. Responses cannot be generated until the service is active.'}
+          </p>
+        `;
+      } finally {
+        sendBtn.disabled = false;
+        stream.scrollTop = stream.scrollHeight;
+      }
+    });
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

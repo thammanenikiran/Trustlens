@@ -1,0 +1,15 @@
+package com.trustlens.provenance.entity;
+
+public enum ProvenanceEventType {
+    ASSET_REGISTERED,
+    FILE_UPLOADED,
+    VERSION_CREATED,
+    METADATA_EXTRACTED,
+    REFERENCE_ADDED,
+    HASH_VERIFIED,
+    SIGNATURE_VERIFIED,
+    DOCUMENT_COMPARED,
+    ISSUER_VERIFIED,
+    ANALYSIS_COMPLETED,
+    DOCUMENT_REVOKED
+}

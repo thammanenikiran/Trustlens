@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register – TrustLens Security Workspace</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 50% 10%, rgba(13, 148, 136, 0.08) 0%, transparent 60%), var(--color-bg);padding:var(--space-6) 0;">
+
+  <div class="container" style="max-width:500px;">
+    <div class="text-center mb-6">
+      <a href="../../index.html" class="d-inline-flex items-center gap-2 mb-2">
+        <img src="../../assets/logo/trustlens-logo.svg" alt="TrustLens" style="height:42px;" />
+      </a>
+      <p class="text-xs text-secondary">Create Your Content Investigation Account</p>
+    </div>
+
+    <div class="card p-6" style="box-shadow:var(--shadow-lg);">
+      <h2 class="text-xl font-bold mb-1">Create Account</h2>
+      <p class="text-xs text-secondary mb-4">Register for authenticated access to multimodal forensic tools.</p>
+
+      <form id="registerForm" novalidate>
+        <!-- Full Name -->
+        <div class="form-group">
+          <label class="form-label required" for="regName">Full Name</label>
+          <input type="text" id="regName" class="form-control" placeholder="Dr. Sarah Connor" required />
+          <div class="form-error" id="nameError">Full name is required.</div>
+        </div>
+
+        <!-- Work Email -->
+        <div class="form-group">
+          <label class="form-label required" for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="sarah@institution.org" required />
+          <div class="form-error" id="emailError">Please enter a valid email address.</div>
+        </div>
+
+        <!-- Account / Organization Type -->
+        <div class="form-group">
+          <label class="form-label required" for="regRole">Account Type</label>
+          <select id="regRole" class="form-select" required>
+            <option value="INVESTIGATOR" selected>Independent Content Investigator / Researcher</option>
+            <option value="ISSUER">Authorized Institutional Issuer (University / Board)</option>
+            <option value="ENTERPRISE">Enterprise Fraud &amp; Legal Audit Team</option>
+          </select>
+        </div>
+
+        <!-- Password with Strength Indicator -->
+        <div class="form-group">
+          <label class="form-label required" for="regPassword">Password</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="regPassword" class="form-control" placeholder="Minimum 8 characters" autocomplete="new-password" required />
+            <button type="button" class="password-toggle-btn" id="toggleRegPasswordBtn" aria-label="Toggle password visibility">
+              <i data-lucide="eye" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+          
+          <!-- Strength Meter Bar -->
+          <div class="strength-meter-bar">
+            <div class="strength-meter-fill" id="strengthBar"></div>
+          </div>
+          <div class="d-flex items-center justify-between text-xs mt-1">
+            <span class="text-muted" id="strengthLabel">Password strength</span>
+            <span class="text-muted" id="strengthCriteria">Min 8 chars, 1 uppercase, 1 number, 1 special</span>
+          </div>
+          <div class="form-error" id="passwordError">Password must satisfy complexity requirements.</div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label class="form-label required" for="regConfirmPassword">Confirm Password</label>
+          <input type="password" id="regConfirmPassword" class="form-control" placeholder="Repeat your password" autocomplete="new-password" required />
+          <div class="form-error" id="confirmPasswordError">Passwords do not match.</div>
+        </div>
+
+        <!-- Terms Agreement -->
+        <div class="form-check mb-4">
+          <input type="checkbox" id="termsCheck" class="form-check-input" required />
+          <label for="termsCheck" class="form-check-label text-xs">
+            I agree to the <a href="../public/terms-of-service.html" target="_blank" class="text-teal">Terms of Service</a> and <a href="../public/privacy-policy.html" target="_blank" class="text-teal">Privacy Policy</a>.
+          </label>
+          <div class="form-error" id="termsError">You must accept the terms to proceed.</div>
+        </div>
+
+        <div class="alert alert-danger d-none" id="registerServerAlert"></div>
+
+        <button type="submit" class="btn btn-primary w-100" id="btnRegisterSubmit">
+          <i data-lucide="user-plus"></i> Create Account
+        </button>
+      </form>
+
+      <div class="mt-4 pt-3 text-center border-top text-xs text-secondary" style="border-color:var(--color-border) !important;">
+        Already have an account? <a href="login.html" class="text-teal font-semibold">Sign in</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { Validation } from '../../js/core/validation.js';
+    import { AuthService } from '../../js/core/auth.js';
+    import { Toast } from '../../js/components/toast.js';
+
+    const passwordInput = document.querySelector('#regPassword');
+    const strengthBar = document.querySelector('#strengthBar');
+    const strengthLabel = document.querySelector('#strengthLabel');
+
+    // Real-time strength meter
+    passwordInput.addEventListener('input', () => {
+      const evaluation = Validation.evaluatePasswordStrength(passwordInput.value);
+      strengthBar.className = 'strength-meter-fill ' + evaluation.label.toLowerCase();
+      strengthLabel.textContent = `Strength: ${evaluation.label}`;
+    });
+
+    // Password Toggle
+    const toggleBtn = document.querySelector('#toggleRegPasswordBtn');
+    toggleBtn.addEventListener('click', () => {
+      const isPassword = passwordInput.getAttribute('type') === 'password';
+      passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+      toggleBtn.innerHTML = `<i data-lucide="${isPassword ? 'eye-off' : 'eye'}" style="width:16px;height:16px;"></i>`;
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    });
+
+    // Submit Handler
+    const form = document.querySelector('#registerForm');
+    const serverAlert = document.querySelector('#registerServerAlert');
+    const submitBtn = document.querySelector('#btnRegisterSubmit');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      serverAlert.classList.add('d-none');
+      serverAlert.textContent = '';
+
+      const name = document.querySelector('#regName').value.trim();
+      const email = document.querySelector('#regEmail').value.trim();
+      const role = document.querySelector('#regRole').value;
+      const password = passwordInput.value;
+      const confirmPassword = document.querySelector('#regConfirmPassword').value;
+      const termsAccepted = document.querySelector('#termsCheck').checked;
+
+      let valid = true;
+
+      if (!name) { document.querySelector('#nameError').style.display = 'block'; valid = false; }
+      else document.querySelector('#nameError').style.display = 'none';
+
+      if (!Validation.isValidEmail(email)) { document.querySelector('#emailError').style.display = 'block'; valid = false; }
+      else document.querySelector('#emailError').style.display = 'none';
+
+      const strength = Validation.evaluatePasswordStrength(password);
+      if (!strength.valid) { document.querySelector('#passwordError').style.display = 'block'; valid = false; }
+      else document.querySelector('#passwordError').style.display = 'none';
+
+      if (password !== confirmPassword) { document.querySelector('#confirmPasswordError').style.display = 'block'; valid = false; }
+      else document.querySelector('#confirmPasswordError').style.display = 'none';
+
+      if (!termsAccepted) { document.querySelector('#termsError').style.display = 'block'; valid = false; }
+      else document.querySelector('#termsError').style.display = 'none';
+
+      if (!valid) return;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Registering Account...';
+
+      try {
+        await AuthService.register({ name, email, role, password });
+        Toast.success('Registration successful. Please sign in to your account.');
+        setTimeout(() => {
+          window.location.href = 'login.html?registered=true&email=' + encodeURIComponent(email);
+        }, 1200);
+      } catch (err) {
+        serverAlert.textContent = err.message || 'Service not connected: Unable to reach registration service.';
+        serverAlert.classList.remove('d-none');
+        Toast.error(err.message || 'Registration service offline.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i data-lucide="user-plus"></i> Create Account';
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      }
+    });
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

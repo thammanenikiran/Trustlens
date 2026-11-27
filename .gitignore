@@ -1,0 +1,193 @@
+# ==============================================================================
+# TrustLens Root .gitignore
+# Enterprise-grade exclusions for Java Spring Boot, Python FastAPI, and Frontend
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Environment Variables, Keys & Private Credentials
+# ------------------------------------------------------------------------------
+.env
+.env.*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+!.env.example
+!.env.template
+
+# Private Keys, Certificates, and Keystores
+*.pem
+*.key
+*.pkcs12
+*.p12
+*.pfx
+*.jks
+*.cer
+*.crt
+
+# Cloud Provider and Service Account Credentials
+*service_account*.json
+*service-account*.json
+*credentials*.json
+*gcp-key*.json
+client_secrets*.json
+
+# ------------------------------------------------------------------------------
+# 2. Python Virtual Environments, Bytecode & Caches
+# ------------------------------------------------------------------------------
+venv/
+.venv/
+env/
+.env/
+ENV/
+env.bak/
+venv.bak/
+
+# Python Bytecode & Optimization Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Testing & Coverage Caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+
+# Python Distribution & Build Artifacts
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# ------------------------------------------------------------------------------
+# 3. Java & Maven Build Artifacts
+# ------------------------------------------------------------------------------
+**/target/
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.rar
+
+# Maven Log and Dependency Files
+dependency-reduced-pom.xml
+build.log
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+
+# Maven Wrapper Temp Files
+.mvn/wrapper/maven-wrapper.jar.tmp
+**/.mvn/wrapper/maven-wrapper.jar.tmp
+
+# ------------------------------------------------------------------------------
+# 4. Node.js & Frontend Dependencies
+# ------------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# ------------------------------------------------------------------------------
+# 5. Uploaded User Files, Media Storage & Database Dumps
+# ------------------------------------------------------------------------------
+# User-uploaded investigation assets (protect privacy & keep repo lean)
+**/data/storage/*
+!**/data/storage/.gitkeep
+data/storage/*
+!data/storage/.gitkeep
+
+# Temporary media files and scratch test uploads
+**/data/temp/*
+!**/data/temp/.gitkeep
+**/uploads/*
+**/temp/*
+*.tmp
+temp_test*.jpg
+temp_test*.png
+temp_test*.jpeg
+temp_test*.mp4
+temp_test*.pdf
+
+# Database Dumps and Backups
+*.sql.gz
+*.sql.bak
+*.sql.tar
+*.dump
+*.dmp
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+dump.sql
+backup.sql
+
+# ------------------------------------------------------------------------------
+# 6. Logs & Runtime Files
+# ------------------------------------------------------------------------------
+logs/
+*.log
+*.log.*
+nohup.out
+hs_err_pid*
+replay_pid*
+
+# ------------------------------------------------------------------------------
+# 7. Operating System & IDE Specific Files
+# ------------------------------------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+
+# JetBrains IDEs (IntelliJ, PyCharm, WebStorm)
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+*.code-workspace
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.built-jar-path

@@ -1,0 +1,12 @@
+package com.trustlens.provenance.dto;
+
+import java.util.List;
+
+public record ProvenanceGraphResponse(
+        String assetId,
+        List<Node> nodes,
+        List<Edge> edges
+) {
+    public record Node(String id, String label, String type, Object details) {}
+    public record Edge(String source, String target, String relationship) {}
+}

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reference Comparison Workspace – TrustLens</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="mobile-nav-backdrop"></div>
+
+  <div class="app-shell">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="d-flex items-center gap-2 brand-link">
+          <img src="../../assets/logo/trustlens-icon.svg" alt="TrustLens" style="height:32px;width:32px;" />
+          <span class="sidebar-brand-text font-bold text-base">Trust<span class="text-teal">Lens</span></span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar collapse">
+          <i data-lucide="chevron-left" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-heading">Investigation Workspaces</div>
+        <a href="overview.html" class="sidebar-nav-item">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="sidebar-nav-text">Overview</span>
+        </a>
+        <a href="investigation.html" class="sidebar-nav-item">
+          <i data-lucide="scan"></i>
+          <span class="sidebar-nav-text">New Investigation</span>
+        </a>
+        <a href="image-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="image"></i>
+          <span class="sidebar-nav-text">Image Analysis</span>
+        </a>
+        <a href="video-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="film"></i>
+          <span class="sidebar-nav-text">Video Analysis</span>
+        </a>
+        <a href="document-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="file-check-2"></i>
+          <span class="sidebar-nav-text">Document Analysis</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Evidence &amp; Provenance</div>
+        <a href="source-discovery.html" class="sidebar-nav-item">
+          <i data-lucide="globe"></i>
+          <span class="sidebar-nav-text">Source Discovery</span>
+        </a>
+        <a href="reference-comparison.html" class="sidebar-nav-item active">
+          <i data-lucide="split"></i>
+          <span class="sidebar-nav-text">Reference Comparison</span>
+        </a>
+        <a href="provenance.html" class="sidebar-nav-item">
+          <i data-lucide="git-branch"></i>
+          <span class="sidebar-nav-text">Provenance Explorer</span>
+        </a>
+        <a href="registry.html" class="sidebar-nav-item">
+          <i data-lucide="database"></i>
+          <span class="sidebar-nav-text">Trusted Registry</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Audits &amp; Intelligence</div>
+        <a href="history.html" class="sidebar-nav-item">
+          <i data-lucide="history"></i>
+          <span class="sidebar-nav-text">Investigation History</span>
+        </a>
+        <a href="reports.html" class="sidebar-nav-item">
+          <i data-lucide="file-text"></i>
+          <span class="sidebar-nav-text">Reports</span>
+        </a>
+        <a href="assistant.html" class="sidebar-nav-item">
+          <i data-lucide="bot"></i>
+          <span class="sidebar-nav-text">AI Assistant</span>
+        </a>
+        <a href="notifications.html" class="sidebar-nav-item">
+          <i data-lucide="bell"></i>
+          <span class="sidebar-nav-text">Notifications</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Account</div>
+        <a href="settings.html" class="sidebar-nav-item">
+          <i data-lucide="settings"></i>
+          <span class="sidebar-nav-text">Settings</span>
+        </a>
+        <a href="help.html" class="sidebar-nav-item">
+          <i data-lucide="help-circle"></i>
+          <span class="sidebar-nav-text">Help &amp; Support</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../auth/login.html" class="sidebar-nav-item w-100 text-danger">
+          <i data-lucide="log-out"></i>
+          <span class="sidebar-nav-text">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-action-btn d-none mobile-menu-toggle" id="mobileSidebarToggle" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumbs">
+            <span>Workspace</span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-active">Reference Comparison Workspace</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="user-profile-menu">
+            <div class="user-avatar">TL</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Reference Comparison Workspace</h1>
+            <p class="page-subtitle">Synchronized side-by-side inspection, split slider comparison, and structural diff analysis.</p>
+          </div>
+        </div>
+
+        <!-- Ingestion Dual-Panel (Section 15) -->
+        <div class="row g-4 mb-6">
+          <!-- Left: Submitted Asset -->
+          <div class="col-md-6">
+            <div class="card p-4 h-100">
+              <div class="d-flex items-center justify-between mb-3">
+                <span class="badge badge-unverified">Subject Content</span>
+                <span class="text-xs font-mono" id="submittedHashDisplay">SHA-256: —</span>
+              </div>
+              <div id="submittedUploader"></div>
+            </div>
+          </div>
+
+          <!-- Right: Reference Asset -->
+          <div class="col-md-6">
+            <div class="card p-4 h-100">
+              <div class="d-flex items-center justify-between mb-3">
+                <span class="badge badge-verified" id="referenceTrustBadge">User-Provided Reference</span>
+                <span class="text-xs font-mono" id="referenceHashDisplay">SHA-256: —</span>
+              </div>
+              <div id="referenceUploader"></div>
+              
+              <!-- Trust Classification Selector -->
+              <div class="form-group mt-3 mb-0">
+                <label class="form-label text-xs">Reference Provenance Classification</label>
+                <select id="refTrustClassification" class="form-select form-select-sm">
+                  <option value="user_provided" selected>User-Provided Reference (Unverified Source)</option>
+                  <option value="internet_candidate">Internet Candidate Reference (Discovered Online)</option>
+                  <option value="trusted_issuer">Trusted Issuer Reference (Institutional Registry)</option>
+                  <option value="cryptographic_verified">Cryptographically Verified Reference (Attested Ledger)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Split View Interactive Slider Comparison -->
+        <div class="card p-5 mb-6">
+          <div class="d-flex items-center justify-between mb-3">
+            <h3 class="font-bold text-sm m-0 d-flex items-center gap-2">
+              <i data-lucide="move-horizontal" class="text-teal"></i> Visual Comparison Slider
+            </h3>
+            <span class="text-xs text-muted">Drag handle left/right to reveal underlying reference</span>
+          </div>
+
+          <div class="comparison-slider-container" id="comparisonSlider">
+            <!-- Submitted Background Image -->
+            <img src="" id="sliderSubmittedImg" class="comparison-image-submitted d-none" alt="Submitted Asset" />
+            
+            <!-- Reference Clipped Overlay -->
+            <div class="comparison-image-reference-wrapper" id="sliderReferenceWrapper">
+              <img src="" id="sliderReferenceImg" class="comparison-image-reference d-none" alt="Reference Asset" />
+            </div>
+
+            <!-- Draggable Center Handle -->
+            <div class="comparison-slider-handle" id="sliderHandle">
+              <i data-lucide="chevrons-left-right" style="width:18px;height:18px;"></i>
+            </div>
+
+            <div id="sliderEmptyState" class="d-flex items-center justify-center w-100 h-100 text-secondary text-xs">
+              Upload both subject and reference files to activate interactive split comparison.
+            </div>
+          </div>
+        </div>
+
+        <!-- Structural Differences & Text Diffs (Section 15) -->
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="card p-4">
+              <h4 class="font-bold text-sm mb-3 text-teal">Pixel &amp; Layout Differences</h4>
+              <div id="pixelDiffPanel" class="text-xs text-muted">
+                Execute comparison to highlight modified bounding boxes and structural variance.
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card p-4">
+              <h4 class="font-bold text-sm mb-3 text-teal">Metadata &amp; Hash Cross-Examination</h4>
+              <div id="hashDiffPanel" class="text-xs text-muted">
+                Awaiting both files to perform side-by-side header and digest diffing.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SidebarController } from '../../js/components/sidebar.js';
+    import { NavbarController } from '../../js/components/navbar.js';
+    import { FileUploadComponent } from '../../js/components/file-upload.js';
+    import { Toast } from '../../js/components/toast.js';
+
+    new SidebarController();
+    new NavbarController();
+
+    const sliderSubmitted = document.querySelector('#sliderSubmittedImg');
+    const sliderReference = document.querySelector('#sliderReferenceImg');
+    const sliderEmpty = document.querySelector('#sliderEmptyState');
+    const sliderWrapper = document.querySelector('#sliderReferenceWrapper');
+    const sliderHandle = document.querySelector('#sliderHandle');
+    const sliderContainer = document.querySelector('#comparisonSlider');
+
+    let submittedUrl = null;
+    let referenceUrl = null;
+    let submittedHash = null;
+    let referenceHash = null;
+
+    function checkSliderReady() {
+      const pixelDiffPanel = document.querySelector('#pixelDiffPanel');
+      const hashDiffPanel = document.querySelector('#hashDiffPanel');
+
+      if (submittedUrl && referenceUrl) {
+        sliderEmpty.classList.add('d-none');
+        sliderSubmitted.classList.remove('d-none');
+        sliderReference.classList.remove('d-none');
+        sliderSubmitted.src = submittedUrl;
+        sliderReference.src = referenceUrl;
+
+        if (submittedHash && referenceHash) {
+          const match = (submittedHash === referenceHash);
+          hashDiffPanel.innerHTML = `
+            <div class="mb-2">
+              <span class="badge ${match ? 'badge-verified' : 'badge-danger'}">
+                ${match ? 'Exact Hash Match' : 'Cryptographic Mismatch'}
+              </span>
+            </div>
+            <div class="text-xs">
+              <div><strong>Subject SHA-256:</strong> <code class="font-mono">${submittedHash.substring(0, 20)}...</code></div>
+              <div><strong>Reference SHA-256:</strong> <code class="font-mono">${referenceHash.substring(0, 20)}...</code></div>
+            </div>
+          `;
+          pixelDiffPanel.innerHTML = `
+            <div class="text-xs">
+              <div class="mb-2">${match ? 'No structural differences detected; byte streams are bit-for-bit identical.' : 'Digital contents differ. Drag the center slider handle left and right across the canvas to observe localized modifications and layout variance.'}</div>
+              <div class="text-muted">Classification: <strong>${document.querySelector('#refTrustClassification').value}</strong></div>
+            </div>
+          `;
+        }
+      } else {
+        sliderEmpty.classList.remove('d-none');
+        sliderSubmitted.classList.add('d-none');
+        sliderReference.classList.add('d-none');
+        if (pixelDiffPanel) pixelDiffPanel.textContent = 'Execute comparison to highlight modified bounding boxes and structural variance.';
+        if (hashDiffPanel) hashDiffPanel.textContent = 'Awaiting both files to perform side-by-side header and digest diffing.';
+      }
+    }
+
+    new FileUploadComponent({
+      containerSelector: '#submittedUploader',
+      category: 'image',
+      onFileSelected: async (file, previewUrl) => {
+        submittedUrl = previewUrl;
+        const arrayBuffer = await file.arrayBuffer();
+        const hashBuffer = await crypto.subtle.digest('SHA-256', arrayBuffer);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        submittedHash = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        document.querySelector('#submittedHashDisplay').textContent = 'SHA-256: ' + submittedHash.substring(0, 16) + '...';
+        checkSliderReady();
+      },
+      onFileRemoved: () => {
+        submittedUrl = null;
+        submittedHash = null;
+        checkSliderReady();
+        document.querySelector('#submittedHashDisplay').textContent = 'SHA-256: —';
+      }
+    });
+
+    new FileUploadComponent({
+      containerSelector: '#referenceUploader',
+      category: 'image',
+      onFileSelected: async (file, previewUrl) => {
+        referenceUrl = previewUrl;
+        const arrayBuffer = await file.arrayBuffer();
+        const hashBuffer = await crypto.subtle.digest('SHA-256', arrayBuffer);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        referenceHash = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        document.querySelector('#referenceHashDisplay').textContent = 'SHA-256: ' + referenceHash.substring(0, 16) + '...';
+        checkSliderReady();
+      },
+      onFileRemoved: () => {
+        referenceUrl = null;
+        referenceHash = null;
+        checkSliderReady();
+        document.querySelector('#referenceHashDisplay').textContent = 'SHA-256: —';
+      }
+    });
+
+    // Reference Classification Badging
+    const refSelect = document.querySelector('#refTrustClassification');
+    const trustBadge = document.querySelector('#referenceTrustBadge');
+    refSelect.addEventListener('change', () => {
+      const val = refSelect.value;
+      if (val === 'cryptographic_verified') {
+        trustBadge.className = 'badge badge-verified';
+        trustBadge.textContent = 'Cryptographically Verified';
+      } else if (val === 'trusted_issuer') {
+        trustBadge.className = 'badge badge-verified';
+        trustBadge.textContent = 'Trusted Issuer Reference';
+      } else if (val === 'internet_candidate') {
+        trustBadge.className = 'badge badge-suspicious';
+        trustBadge.textContent = 'Internet Candidate (Unconfirmed)';
+      } else {
+        trustBadge.className = 'badge badge-unverified';
+        trustBadge.textContent = 'User-Provided Reference';
+      }
+    });
+
+    // Slider Dragging Functionality
+    let isDragging = false;
+    const moveSlider = (clientX) => {
+      const rect = sliderContainer.getBoundingClientRect();
+      let pos = (clientX - rect.left) / rect.width;
+      pos = Math.max(0, Math.min(1, pos));
+      const percentage = pos * 100;
+      sliderWrapper.style.width = percentage + '%';
+      sliderHandle.style.left = percentage + '%';
+    };
+
+    sliderHandle.addEventListener('mousedown', () => isDragging = true);
+    window.addEventListener('mouseup', () => isDragging = false);
+    window.addEventListener('mousemove', (e) => {
+      if (isDragging) moveSlider(e.clientX);
+    });
+
+    // Mobile touch
+    sliderHandle.addEventListener('touchstart', () => isDragging = true);
+    window.addEventListener('touchend', () => isDragging = false);
+    window.addEventListener('touchmove', (e) => {
+      if (isDragging && e.touches[0]) moveSlider(e.touches[0].clientX);
+    });
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

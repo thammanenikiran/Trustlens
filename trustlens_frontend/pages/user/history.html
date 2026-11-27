@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investigation History – TrustLens</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="mobile-nav-backdrop"></div>
+
+  <div class="app-shell">
+    
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="d-flex items-center gap-2 brand-link">
+          <img src="../../assets/logo/trustlens-icon.svg" alt="TrustLens" style="height:32px;width:32px;" />
+          <span class="sidebar-brand-text font-bold text-base">Trust<span class="text-teal">Lens</span></span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar collapse">
+          <i data-lucide="chevron-left" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-heading">Investigation Workspaces</div>
+        <a href="overview.html" class="sidebar-nav-item">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="sidebar-nav-text">Overview</span>
+        </a>
+        <a href="investigation.html" class="sidebar-nav-item">
+          <i data-lucide="scan"></i>
+          <span class="sidebar-nav-text">New Investigation</span>
+        </a>
+        <a href="image-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="image"></i>
+          <span class="sidebar-nav-text">Image Analysis</span>
+        </a>
+        <a href="video-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="film"></i>
+          <span class="sidebar-nav-text">Video Analysis</span>
+        </a>
+        <a href="document-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="file-check-2"></i>
+          <span class="sidebar-nav-text">Document Analysis</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Evidence &amp; Provenance</div>
+        <a href="source-discovery.html" class="sidebar-nav-item">
+          <i data-lucide="globe"></i>
+          <span class="sidebar-nav-text">Source Discovery</span>
+        </a>
+        <a href="reference-comparison.html" class="sidebar-nav-item">
+          <i data-lucide="split"></i>
+          <span class="sidebar-nav-text">Reference Comparison</span>
+        </a>
+        <a href="provenance.html" class="sidebar-nav-item">
+          <i data-lucide="git-branch"></i>
+          <span class="sidebar-nav-text">Provenance Explorer</span>
+        </a>
+        <a href="registry.html" class="sidebar-nav-item">
+          <i data-lucide="database"></i>
+          <span class="sidebar-nav-text">Trusted Registry</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Audits &amp; Intelligence</div>
+        <a href="history.html" class="sidebar-nav-item active">
+          <i data-lucide="history"></i>
+          <span class="sidebar-nav-text">Investigation History</span>
+        </a>
+        <a href="reports.html" class="sidebar-nav-item">
+          <i data-lucide="file-text"></i>
+          <span class="sidebar-nav-text">Reports</span>
+        </a>
+        <a href="assistant.html" class="sidebar-nav-item">
+          <i data-lucide="bot"></i>
+          <span class="sidebar-nav-text">AI Assistant</span>
+        </a>
+        <a href="notifications.html" class="sidebar-nav-item">
+          <i data-lucide="bell"></i>
+          <span class="sidebar-nav-text">Notifications</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Account</div>
+        <a href="settings.html" class="sidebar-nav-item">
+          <i data-lucide="settings"></i>
+          <span class="sidebar-nav-text">Settings</span>
+        </a>
+        <a href="help.html" class="sidebar-nav-item">
+          <i data-lucide="help-circle"></i>
+          <span class="sidebar-nav-text">Help &amp; Support</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../auth/login.html" class="sidebar-nav-item w-100 text-danger">
+          <i data-lucide="log-out"></i>
+          <span class="sidebar-nav-text">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-action-btn d-none mobile-menu-toggle" id="mobileSidebarToggle" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumbs">
+            <span>Workspace</span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-active">Investigation History</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="user-profile-menu">
+            <div class="user-avatar">TL</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Investigation History &amp; Audits</h1>
+            <p class="page-subtitle">Search, filter, and inspect past forensic investigations and attestation records.</p>
+          </div>
+          <div class="page-actions">
+            <a href="investigation.html" class="btn btn-primary btn-sm">
+              <i data-lucide="plus"></i> New Investigation
+            </a>
+          </div>
+        </div>
+
+        <!-- Filters Strip (Section 21) -->
+        <div class="card p-4 mb-6">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label text-xs">Search Title or Hash</label>
+              <input type="search" id="filterSearch" class="form-control form-control-sm" placeholder="e.g. Stanford Transcript, 8f4b..." />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label text-xs">Content Category</label>
+              <select id="filterCategory" class="form-select form-select-sm">
+                <option value="">All Categories</option>
+                <option value="image">Image</option>
+                <option value="video">Video</option>
+                <option value="document">Document</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label text-xs">Assessment Label</label>
+              <select id="filterAssessment" class="form-select form-select-sm">
+                <option value="">All Assessments</option>
+                <option value="verified">Verified Provenance</option>
+                <option value="mismatch">Integrity Mismatch</option>
+                <option value="suspicious">Potentially Manipulated</option>
+                <option value="unverified">Unverified</option>
+              </select>
+            </div>
+            <div class="col-md-2 d-flex items-end">
+              <button type="button" class="btn btn-outline btn-sm w-100" id="btnApplyFilter">
+                <i data-lucide="filter"></i> Apply Filter
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- History Table Section -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title text-sm">
+              <i data-lucide="archive" class="text-teal"></i> Audit Log Records
+            </h3>
+            <span class="text-xs text-muted" id="historyCount">0 records found</span>
+          </div>
+          <div class="card-body p-0" id="historyTableContainer">
+            <!-- Data table with real records or honest empty state -->
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SidebarController } from '../../js/components/sidebar.js';
+    import { NavbarController } from '../../js/components/navbar.js';
+    import { DataTableComponent } from '../../js/components/data-table.js';
+    import { apiClient } from '../../js/core/api-client.js';
+    import { API_ENDPOINTS } from '../../js/config/api-endpoints.js';
+
+    new SidebarController();
+    new NavbarController();
+
+    const table = new DataTableComponent({
+      containerSelector: '#historyTableContainer',
+      columns: [
+        { label: 'Investigation Ref', render: (row) => `<strong>${row.title || row.fileName || 'Untitled'}</strong><div class="text-xs text-muted font-mono">${row.id}</div>` },
+        { label: 'Category', render: (row) => `<span class="badge badge-unverified">${row.contentCategory || row.category || '—'}</span>` },
+        { label: 'Assessment', render: (row) => {
+          const assess = row.authenticityAssessment || row.assessment || 'UNVERIFIED';
+          const badgeClass = assess.includes('VERIFIED') ? 'badge-verified' : (assess.includes('MANIPULATED') || assess.includes('SUSPICIOUS') ? 'badge-suspicious' : (assess.includes('MISMATCH') ? 'badge-mismatch' : 'badge-unverified'));
+          return `<span class="badge ${badgeClass}">${assess.replace(/_/g, ' ')}</span>`;
+        }},
+        { label: 'Asset Identifier', render: (row) => `<code class="font-mono text-xs">${(row.assetId || row.sha256Hash || row.hash || '—').substring(0, 16)}...</code>` },
+        { label: 'Created At', render: (row) => row.createdAt ? new Date(row.createdAt).toLocaleDateString() : '—' },
+        { label: 'Actions', render: (row) => `<a href="results.html?id=${row.id}" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:11px;">View Dossier</a>` }
+      ],
+      emptyStateOptions: {
+        icon: 'archive',
+        title: 'No Investigation History',
+        description: 'You have not conducted any digital content investigations yet.',
+        actionText: 'Start New Investigation',
+        actionHref: 'investigation.html'
+      }
+    });
+
+    async function fetchHistory() {
+      const search = document.querySelector('#filterSearch').value.trim();
+      const category = document.querySelector('#filterCategory').value;
+      const assessment = document.querySelector('#filterAssessment').value;
+
+      try {
+        const query = {};
+        if (search) query.search = search;
+        if (category) query.category = category;
+        if (assessment) query.assessment = assessment;
+
+        const results = await apiClient.get(API_ENDPOINTS.INVESTIGATIONS.LIST, query);
+        const items = results && results.items ? results.items : [];
+        document.querySelector('#historyCount').textContent = `${items.length} records found`;
+        table.setData(items);
+      } catch (err) {
+        document.querySelector('#historyCount').textContent = 'Service offline';
+        table.setData([]);
+      }
+    }
+
+    document.querySelector('#btnApplyFilter').addEventListener('click', fetchHistory);
+    fetchHistory();
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

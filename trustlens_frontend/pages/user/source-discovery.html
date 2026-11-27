@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internet Source Discovery – TrustLens</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="mobile-nav-backdrop"></div>
+
+  <div class="app-shell">
+    
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="d-flex items-center gap-2 brand-link">
+          <img src="../../assets/logo/trustlens-icon.svg" alt="TrustLens" style="height:32px;width:32px;" />
+          <span class="sidebar-brand-text font-bold text-base">Trust<span class="text-teal">Lens</span></span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar collapse">
+          <i data-lucide="chevron-left" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-heading">Investigation Workspaces</div>
+        <a href="overview.html" class="sidebar-nav-item">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="sidebar-nav-text">Overview</span>
+        </a>
+        <a href="investigation.html" class="sidebar-nav-item">
+          <i data-lucide="scan"></i>
+          <span class="sidebar-nav-text">New Investigation</span>
+        </a>
+        <a href="image-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="image"></i>
+          <span class="sidebar-nav-text">Image Analysis</span>
+        </a>
+        <a href="video-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="film"></i>
+          <span class="sidebar-nav-text">Video Analysis</span>
+        </a>
+        <a href="document-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="file-check-2"></i>
+          <span class="sidebar-nav-text">Document Analysis</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Evidence &amp; Provenance</div>
+        <a href="source-discovery.html" class="sidebar-nav-item active">
+          <i data-lucide="globe"></i>
+          <span class="sidebar-nav-text">Source Discovery</span>
+        </a>
+        <a href="reference-comparison.html" class="sidebar-nav-item">
+          <i data-lucide="split"></i>
+          <span class="sidebar-nav-text">Reference Comparison</span>
+        </a>
+        <a href="provenance.html" class="sidebar-nav-item">
+          <i data-lucide="git-branch"></i>
+          <span class="sidebar-nav-text">Provenance Explorer</span>
+        </a>
+        <a href="registry.html" class="sidebar-nav-item">
+          <i data-lucide="database"></i>
+          <span class="sidebar-nav-text">Trusted Registry</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Audits &amp; Intelligence</div>
+        <a href="history.html" class="sidebar-nav-item">
+          <i data-lucide="history"></i>
+          <span class="sidebar-nav-text">Investigation History</span>
+        </a>
+        <a href="reports.html" class="sidebar-nav-item">
+          <i data-lucide="file-text"></i>
+          <span class="sidebar-nav-text">Reports</span>
+        </a>
+        <a href="assistant.html" class="sidebar-nav-item">
+          <i data-lucide="bot"></i>
+          <span class="sidebar-nav-text">AI Assistant</span>
+        </a>
+        <a href="notifications.html" class="sidebar-nav-item">
+          <i data-lucide="bell"></i>
+          <span class="sidebar-nav-text">Notifications</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Account</div>
+        <a href="settings.html" class="sidebar-nav-item">
+          <i data-lucide="settings"></i>
+          <span class="sidebar-nav-text">Settings</span>
+        </a>
+        <a href="help.html" class="sidebar-nav-item">
+          <i data-lucide="help-circle"></i>
+          <span class="sidebar-nav-text">Help &amp; Support</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../auth/login.html" class="sidebar-nav-item w-100 text-danger">
+          <i data-lucide="log-out"></i>
+          <span class="sidebar-nav-text">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-action-btn d-none mobile-menu-toggle" id="mobileSidebarToggle" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumbs">
+            <span>Workspace</span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-active">Internet Source Discovery</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="user-profile-menu">
+            <div class="user-avatar">TL</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Internet Source Discovery</h1>
+            <p class="page-subtitle">Locate candidate origin sources, earliest publication timestamps, and identical web occurrences.</p>
+          </div>
+        </div>
+
+        <!-- Privacy & Research Caution Notice (Section 16) -->
+        <div class="alert alert-warning mb-6">
+          <i data-lucide="alert-triangle" style="flex-shrink:0;"></i>
+          <div class="text-xs">
+            <strong>Methodological Standard:</strong> TrustLens strictly never fabricates candidate URLs, sources, or publication timestamps. Furthermore, discovered early occurrences are categorized as <em>candidate references</em>, never auto-labeled as confirmed originals without cryptographic attestation.
+          </div>
+        </div>
+
+        <!-- Search Execution Box -->
+        <div class="card p-5 mb-6">
+          <h3 class="font-bold text-sm mb-3 d-flex items-center gap-2">
+            <i data-lucide="search" class="text-teal"></i> Query External Search Indices
+          </h3>
+
+          <div class="row g-3">
+            <div class="col-md-5">
+              <label class="form-label text-xs">Query Image / Media Fingerprint</label>
+              <div id="sourceDiscoveryUploader"></div>
+            </div>
+            <div class="col-md-7">
+              <div class="row g-2 mb-3">
+                <div class="col-sm-6">
+                  <label class="form-label text-xs">Search Provider Index</label>
+                  <select id="providerSelect" class="form-select form-select-sm">
+                    <option value="combined" selected>Aggregated Multimodal Index</option>
+                    <option value="public_archives">Public Web Archives &amp; Repositories</option>
+                    <option value="news_index">Global News &amp; Wire Feeds</option>
+                  </select>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label text-xs">Earliest Date Threshold</label>
+                  <input type="date" id="dateFilter" class="form-control form-control-sm" />
+                </div>
+              </div>
+
+              <!-- Consent Checkbox -->
+              <div class="consent-notice-box p-3 mb-3">
+                <label class="form-check m-0">
+                  <input type="checkbox" id="dispatchConsentCheck" class="form-check-input" />
+                  <span class="form-check-label text-xs">
+                    I authorize dispatching perceptual hash query vectors to external indexed providers.
+                  </span>
+                </label>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-sm w-100" id="btnRunSourceSearch" disabled>
+                <i data-lucide="search"></i> Dispatch Source Discovery Query
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Results Grid (Section 16) -->
+        <div class="card p-5">
+          <div class="d-flex items-center justify-between mb-4">
+            <h3 class="font-bold text-sm m-0 d-flex items-center gap-2">
+              <i data-lucide="list" class="text-teal"></i> Discovered Candidate Sources
+            </h3>
+            <span class="text-xs text-muted" id="resultsCountDisplay">0 candidate results</span>
+          </div>
+
+          <div id="sourceResultsContainer">
+            <!-- Dynamic Real Backend Results or Honest Empty State -->
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SidebarController } from '../../js/components/sidebar.js';
+    import { NavbarController } from '../../js/components/navbar.js';
+    import { FileUploadComponent } from '../../js/components/file-upload.js';
+    import { apiClient } from '../../js/core/api-client.js';
+    import { API_ENDPOINTS } from '../../js/config/api-endpoints.js';
+    import { Toast } from '../../js/components/toast.js';
+    import { renderEmptyState, renderServiceUnavailableState } from '../../js/components/empty-state.js';
+    import { renderIndeterminateLoader } from '../../js/components/loading-state.js';
+
+    new SidebarController();
+    new NavbarController();
+
+    const searchBtn = document.querySelector('#btnRunSourceSearch');
+    const consentCheck = document.querySelector('#dispatchConsentCheck');
+    const resultsContainer = document.querySelector('#sourceResultsContainer');
+    const countDisplay = document.querySelector('#resultsCountDisplay');
+
+    // Initial Empty State
+    resultsContainer.innerHTML = renderEmptyState({
+      icon: 'search',
+      title: 'No Source Search Executed',
+      description: 'Upload media and authorize the search query to discover candidate original references.'
+    });
+
+    const uploader = new FileUploadComponent({
+      containerSelector: '#sourceDiscoveryUploader',
+      category: 'image',
+      onFileSelected: () => {
+        searchBtn.disabled = !consentCheck.checked;
+      },
+      onFileRemoved: () => {
+        searchBtn.disabled = true;
+      }
+    });
+
+    consentCheck.addEventListener('change', () => {
+      searchBtn.disabled = !(consentCheck.checked && uploader.getFile());
+    });
+
+    searchBtn.addEventListener('click', async () => {
+      const file = uploader.getFile();
+      if (!file) return;
+
+      resultsContainer.innerHTML = renderIndeterminateLoader('Querying indexed web repositories via backend API...');
+      searchBtn.disabled = true;
+
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('provider', document.querySelector('#providerSelect').value);
+      const dateVal = document.querySelector('#dateFilter').value;
+      if (dateVal) formData.append('earliestDate', dateVal);
+
+      try {
+        const response = await apiClient.post(API_ENDPOINTS.SOURCES.SEARCH, formData);
+        
+        if (response && response.items && response.items.length > 0) {
+          countDisplay.textContent = `${response.items.length} candidate results`;
+          resultsContainer.innerHTML = `
+            <div class="d-flex flex-column gap-3">
+              ${response.items.map(item => `
+                <div class="p-3 d-flex items-center gap-4" style="background:var(--color-surface-subtle);border-radius:var(--radius-md);border:1px solid var(--color-border);">
+                  ${item.thumbUrl ? `<img src="${item.thumbUrl}" alt="Source Thumb" style="width:64px;height:64px;object-fit:cover;border-radius:var(--radius-sm);" />` : '<div style="width:64px;height:64px;background:var(--color-border);border-radius:var(--radius-sm);"></div>'}
+                  <div class="flex-grow-1" style="min-width:0;">
+                    <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="font-bold text-sm text-teal text-truncate d-block">${item.title || item.domain || item.url}</a>
+                    <div class="text-xs text-muted">Observed Date: <strong>${item.publishedDate || 'Unknown'}</strong> &bull; Domain: <code>${item.domain}</code></div>
+                    <div class="text-xs mt-1">Perceptual Similarity: <strong>${item.similarity ? (item.similarity * 100).toFixed(1) + '%' : 'Calculated'}</strong></div>
+                  </div>
+                  <a href="reference-comparison.html?refUrl=${encodeURIComponent(item.url)}" class="btn btn-outline btn-sm flex-shrink-0">
+                    <i data-lucide="split"></i> Compare
+                  </a>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons({ root: resultsContainer });
+        } else {
+          countDisplay.textContent = '0 candidate results';
+          resultsContainer.innerHTML = renderEmptyState({
+            icon: 'check-circle',
+            title: 'No Matching Sources Discovered',
+            description: 'The search index returned no prior public web occurrences matching this media fingerprint.'
+          });
+          if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons({ root: resultsContainer });
+        }
+      } catch (err) {
+        countDisplay.textContent = '0 results';
+        resultsContainer.innerHTML = renderServiceUnavailableState({
+          serviceName: 'Internet Source Discovery Engine (/api/v1/sources/search)'
+        });
+        Toast.error(err.message || 'Source discovery service offline.');
+      } finally {
+        searchBtn.disabled = !(consentCheck.checked && uploader.getFile());
+      }
+    });
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

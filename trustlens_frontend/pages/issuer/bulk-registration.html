@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bulk Document Registration – TrustLens Issuer</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="mobile-nav-backdrop"></div>
+
+  <div class="app-shell">
+    
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="d-flex items-center gap-2 brand-link">
+          <img src="../../assets/logo/trustlens-icon.svg" alt="TrustLens" style="height:32px;width:32px;" />
+          <span class="sidebar-brand-text font-bold text-base">Trust<span class="text-teal">Issuer</span></span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar collapse"><i data-lucide="chevron-left" style="width:16px;height:16px;"></i></button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-heading">Issuer Administration</div>
+        <a href="overview.html" class="sidebar-nav-item"><i data-lucide="layout-dashboard"></i><span class="sidebar-nav-text">Overview</span></a>
+        <a href="register-document.html" class="sidebar-nav-item"><i data-lucide="file-plus"></i><span class="sidebar-nav-text">Register Document</span></a>
+        <a href="bulk-registration.html" class="sidebar-nav-item active"><i data-lucide="upload-cloud"></i><span class="sidebar-nav-text">Bulk Registration</span></a>
+        <a href="registered-documents.html" class="sidebar-nav-item"><i data-lucide="folder-check"></i><span class="sidebar-nav-text">Registered Documents</span></a>
+        <a href="verification-requests.html" class="sidebar-nav-item"><i data-lucide="clipboard-check"></i><span class="sidebar-nav-text">Verification Requests</span></a>
+        <a href="revoked-documents.html" class="sidebar-nav-item"><i data-lucide="file-x"></i><span class="sidebar-nav-text">Revoked Documents</span></a>
+
+        <div class="sidebar-nav-heading">Organization</div>
+        <a href="organization-profile.html" class="sidebar-nav-item"><i data-lucide="building"></i><span class="sidebar-nav-text">Organization Profile</span></a>
+        <a href="reports.html" class="sidebar-nav-item"><i data-lucide="file-text"></i><span class="sidebar-nav-text">Reports</span></a>
+        <a href="settings.html" class="sidebar-nav-item"><i data-lucide="settings"></i><span class="sidebar-nav-text">Settings</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../auth/login.html" class="sidebar-nav-item w-100 text-danger"><i data-lucide="log-out"></i><span class="sidebar-nav-text">Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-action-btn d-none mobile-menu-toggle" id="mobileSidebarToggle" aria-label="Open menu"><i data-lucide="menu"></i></button>
+          <div class="breadcrumbs">
+            <span>Issuer Portal</span><span class="breadcrumb-separator">/</span><span class="breadcrumb-active">Bulk CSV Registration</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+          <div class="user-profile-menu"><div class="user-avatar" style="background:#064E3B;color:#34D399;">UN</div></div>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Bulk Document Registration (Batch CSV)</h1>
+            <p class="page-subtitle">Batch register thousands of academic marksheet digests or certificate metadata in a single transaction.</p>
+          </div>
+        </div>
+
+        <div class="row g-6" style="max-width:960px;">
+          <div class="col-lg-7">
+            <div class="card p-6">
+              <h3 class="font-bold text-base mb-3 d-flex items-center gap-2">
+                <i data-lucide="file-spreadsheet" class="text-teal"></i> Upload Batch CSV Metadata
+              </h3>
+              
+              <div class="dropzone-container mb-4" id="csvDropzone">
+                <input type="file" id="csvFileInput" accept=".csv" class="d-none" />
+                <div class="dropzone-icon"><i data-lucide="table"></i></div>
+                <div class="dropzone-title">Click to select CSV batch file</div>
+                <div class="dropzone-hint">Standard format: RollNumber, HolderName, Degree, GraduationYear, SHA256Digest</div>
+              </div>
+
+              <div id="csvFileInfo" class="file-preview-card d-none mb-4">
+                <i data-lucide="file" class="text-teal"></i>
+                <div class="flex-grow-1" style="min-width:0;">
+                  <strong class="text-sm d-block text-truncate" id="csvFileName">batch.csv</strong>
+                  <span class="text-xs text-muted" id="csvFileSize">0 KB</span>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btnRemoveCsv">Remove</button>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-lg w-100" id="btnProcessBatch" disabled>
+                <i data-lucide="play"></i> Ingest &amp; Validate Batch
+              </button>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card p-5 mb-4">
+              <h4 class="font-bold text-sm mb-2 text-teal">Batch Processing Specs</h4>
+              <p class="text-xs text-secondary leading-relaxed mb-3">
+                Pre-computed SHA-256 hashes inside your CSV are validated against institutional signing keys. Records with missing identifiers are flagged in the validation report.
+              </p>
+              <button type="button" class="btn btn-outline btn-sm w-100" id="btnDownloadTemplate">
+                <i data-lucide="download"></i> Download Sample CSV Template
+              </button>
+            </div>
+
+            <div class="card p-5" id="batchResultStatus">
+              <h4 class="font-bold text-xs uppercase text-secondary mb-2">Ingestion Status</h4>
+              <div class="text-xs text-muted">Awaiting batch CSV file selection.</div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SidebarController } from '../../js/components/sidebar.js';
+    import { NavbarController } from '../../js/components/navbar.js';
+    import { apiClient } from '../../js/core/api-client.js';
+    import { API_ENDPOINTS } from '../../js/config/api-endpoints.js';
+    import { Toast } from '../../js/components/toast.js';
+    import { Validation } from '../../js/core/validation.js';
+    import { renderIndeterminateLoader } from '../../js/components/loading-state.js';
+    import { renderServiceUnavailableState } from '../../js/components/empty-state.js';
+
+    new SidebarController();
+    new NavbarController();
+
+    const dropzone = document.querySelector('#csvDropzone');
+    const fileInput = document.querySelector('#csvFileInput');
+    const fileInfo = document.querySelector('#csvFileInfo');
+    const fileName = document.querySelector('#csvFileName');
+    const fileSize = document.querySelector('#csvFileSize');
+    const removeBtn = document.querySelector('#btnRemoveCsv');
+    const processBtn = document.querySelector('#btnProcessBatch');
+    const resultBox = document.querySelector('#batchResultStatus');
+
+    let selectedCsvFile = null;
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        selectedCsvFile = e.target.files[0];
+        dropzone.classList.add('d-none');
+        fileInfo.classList.remove('d-none');
+        fileName.textContent = selectedCsvFile.name;
+        fileSize.textContent = Validation.formatBytes(selectedCsvFile.size);
+        processBtn.disabled = false;
+      }
+    });
+
+    removeBtn.addEventListener('click', () => {
+      selectedCsvFile = null;
+      fileInput.value = '';
+      dropzone.classList.remove('d-none');
+      fileInfo.classList.add('d-none');
+      processBtn.disabled = true;
+    });
+
+    processBtn.addEventListener('click', async () => {
+      if (!selectedCsvFile) return;
+
+      resultBox.innerHTML = renderIndeterminateLoader('Ingesting CSV batch into Spring Boot verification pipeline...');
+      processBtn.disabled = true;
+
+      const formData = new FormData();
+      formData.append('batchFile', selectedCsvFile);
+
+      try {
+        const res = await apiClient.post(API_ENDPOINTS.ISSUER.BULK_REGISTER, formData);
+        resultBox.innerHTML = `
+          <div class="alert alert-success m-0">
+            <strong>Batch Confirmed:</strong>
+            <p class="text-xs m-0 mt-1">${res.recordsProcessed || 0} records registered into ledger.</p>
+          </div>
+        `;
+        Toast.success('Batch registration complete.');
+      } catch (err) {
+        resultBox.innerHTML = renderServiceUnavailableState({
+          serviceName: 'Issuer Bulk Registration Endpoint (/api/v1/issuer/documents/bulk)'
+        });
+        Toast.error(err.message || 'Bulk registration service offline.');
+      } finally {
+        processBtn.disabled = false;
+      }
+    });
+
+    document.querySelector('#btnDownloadTemplate').addEventListener('click', () => {
+      Toast.info('CSV template structure: RollNumber,HolderName,Degree,GraduationYear,SHA256');
+    });
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

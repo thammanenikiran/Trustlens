@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Official Document Verification – TrustLens</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="public-header">
+    <div class="container">
+      <div class="public-nav-inner">
+        <a href="../../index.html" class="brand-link">
+          <img src="../../assets/logo/trustlens-logo.svg" alt="TrustLens" />
+        </a>
+        <nav class="nav-menu">
+          <a href="../../index.html" class="nav-link">Home</a>
+          <a href="../user/investigation.html" class="nav-link">Analyze Content</a>
+          <a href="how-it-works.html" class="nav-link">How It Works</a>
+          <a href="solutions.html" class="nav-link">Solutions</a>
+          <a href="verify-document.html" class="nav-link active">Verify Document</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <a href="../auth/login.html" class="btn btn-outline btn-sm">Sign In</a>
+          <a href="../auth/register.html" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="py-12" style="background:var(--color-surface);border-bottom:1px solid var(--color-border);">
+    <div class="container text-center">
+      <div class="hero-tagline-badge mb-3">Official Credential Verification</div>
+      <h1 class="text-3xl font-extrabold mb-3">Verify Marksheets &amp; Official Records</h1>
+      <p class="text-secondary" style="max-width:680px;margin:0 auto;">
+        Verify the authentic issuance and integrity of university transcripts, degree certificates, contracts, and institutional records against authorized registry databases.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Left Form Column -->
+        <div class="col-lg-7">
+          <div class="card p-6">
+            <h3 class="font-bold text-lg mb-4 d-flex items-center gap-2">
+              <i data-lucide="file-check" class="text-teal"></i> Document Details &amp; Upload
+            </h3>
+
+            <form id="verifyDocForm" novalidate>
+              
+              <!-- Document Category -->
+              <div class="form-group">
+                <label class="form-label required" for="docCategory">Document Category</label>
+                <select id="docCategory" class="form-select" required>
+                  <option value="" disabled selected>Select category...</option>
+                  <option value="marksheet">Academic Marksheet</option>
+                  <option value="degree">Degree Certificate</option>
+                  <option value="offer_letter">Employment Offer Letter</option>
+                  <option value="contract">Legal Agreement / Contract</option>
+                  <option value="government">Government Issued Record</option>
+                  <option value="financial">Financial / Billing Document</option>
+                  <option value="other">Other Official Document</option>
+                </select>
+                <div class="form-error" id="docCategoryError">Please select a document category.</div>
+              </div>
+
+              <!-- Issuing Organization & Identifier -->
+              <div class="row">
+                <div class="col-md-6 form-group">
+                  <label class="form-label required" for="issuingOrg">Issuing Organization / University</label>
+                  <input type="text" id="issuingOrg" class="form-control" placeholder="e.g. Stanford University, ABC Board" required />
+                  <div class="form-error" id="issuingOrgError">Issuing organization is required.</div>
+                </div>
+                <div class="col-md-6 form-group">
+                  <label class="form-label required" for="docId">Document ID / Certificate No.</label>
+                  <input type="text" id="docId" class="form-control" placeholder="e.g. REG-2024-88492" required />
+                  <div class="form-error" id="docIdError">Document identifier is required.</div>
+                </div>
+              </div>
+
+              <!-- Verification Method Selection -->
+              <div class="form-group">
+                <label class="form-label required">Verification Method</label>
+                <div class="d-flex flex-column gap-2 mt-2">
+                  <label class="form-check">
+                    <input type="radio" name="verificationMethod" value="registry" class="form-check-input" checked />
+                    <span class="form-check-label">
+                      <strong>TrustLens Authorized Issuer Registry</strong> – Validate cryptographic hash against pre-registered official records.
+                    </span>
+                  </label>
+                  <label class="form-check">
+                    <input type="radio" name="verificationMethod" value="signature" class="form-check-input" />
+                    <span class="form-check-label">
+                      <strong>Digital Signature &amp; QR Validation</strong> – Inspect embedded PKI X.509 signatures and signed QR payloads.
+                    </span>
+                  </label>
+                  <label class="form-check">
+                    <input type="radio" name="verificationMethod" value="forensic" class="form-check-input" />
+                    <span class="form-check-label">
+                      <strong>Forensic Layout Analysis</strong> – Detect character font discrepancies, alignment tampering, and localized noise variance.
+                    </span>
+                  </label>
+                  <label class="form-check">
+                    <input type="radio" name="verificationMethod" value="external" class="form-check-input" />
+                    <span class="form-check-label">
+                      <strong>Authorized External Institutional Depository</strong> (DigiLocker / NAD)
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- File Uploader Container -->
+              <div class="form-group mb-4">
+                <label class="form-label required">Document File (PDF, DOCX, Scanned Image)</label>
+                <div id="documentUploadZone"></div>
+              </div>
+
+              <!-- User Consent Box -->
+              <div class="consent-notice-box">
+                <div class="d-flex items-start gap-2">
+                  <input type="checkbox" id="userConsentCheck" class="form-check-input" required />
+                  <label for="userConsentCheck" class="form-check-label text-xs">
+                    I confirm that I am legally authorized to submit this document for provenance verification and consent to cryptographic hash comparison against official databases.
+                  </label>
+                </div>
+                <div class="form-error" id="consentError" style="margin-top:6px;">You must confirm consent before proceeding.</div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg w-100" id="btnSubmitVerification">
+                <i data-lucide="shield-check"></i> Submit for Verification
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right Side: Integrations & Verification Status -->
+        <div class="col-lg-5">
+          <!-- Institutional Depository Integration Status -->
+          <div class="card p-5 mb-4">
+            <h4 class="font-bold text-base mb-3 d-flex items-center gap-2">
+              <i data-lucide="network" class="text-teal"></i> Institutional Depository Status
+            </h4>
+            <div class="d-flex flex-column gap-3 text-xs">
+              <div class="d-flex items-center justify-between p-2" style="background:var(--color-surface-subtle);border-radius:var(--radius-sm);">
+                <div>
+                  <strong>DigiLocker India</strong>
+                  <div class="text-muted">Academic Repository Gateway</div>
+                </div>
+                <span class="badge badge-unverified">Not Connected</span>
+              </div>
+
+              <div class="d-flex items-center justify-between p-2" style="background:var(--color-surface-subtle);border-radius:var(--radius-sm);">
+                <div>
+                  <strong>National Academic Depository (NAD)</strong>
+                  <div class="text-muted">UGC / CBSE Repository</div>
+                </div>
+                <span class="badge badge-unverified">Not Connected</span>
+              </div>
+
+              <div class="d-flex items-center justify-between p-2" style="background:var(--color-surface-subtle);border-radius:var(--radius-sm);">
+                <div>
+                  <strong>University Registrar API Connector</strong>
+                  <div class="text-muted">Direct Institution Webhooks</div>
+                </div>
+                <span class="badge badge-unverified">Authorization Required</span>
+              </div>
+
+              <div class="d-flex items-center justify-between p-2" style="background:var(--color-surface-subtle);border-radius:var(--radius-sm);">
+                <div>
+                  <strong>TrustLens Issuer Registry</strong>
+                  <div class="text-muted">Immutable Local Ledger</div>
+                </div>
+                <span class="badge badge-pending" id="localRegistryStatus">Ready for Backend</span>
+              </div>
+            </div>
+            <p class="text-xs text-muted mt-3 mb-0">
+              Third-party connectors are strictly managed. External credentials are only synchronized when authorized by the system administrator.
+            </p>
+          </div>
+
+          <!-- Real-Time Verification Result Container -->
+          <div class="card p-5" id="verificationResultContainer">
+            <h4 class="font-bold text-base mb-3 d-flex items-center gap-2">
+              <i data-lucide="clipboard-check" class="text-teal"></i> Verification Dossier
+            </h4>
+            <div id="verificationResultBody">
+              <div class="empty-state p-6">
+                <div class="empty-state-icon" style="width:40px;height:40px;margin-bottom:8px;">
+                  <i data-lucide="file-question" style="width:20px;height:20px;"></i>
+                </div>
+                <div class="font-semibold text-sm mb-1">Awaiting Submission</div>
+                <div class="text-xs text-muted">Submit a document to execute cryptographic hash matching and registry verification.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="public-footer">
+    <div class="container text-center text-xs" style="color:#94A3B8;">
+      &copy; 2026 TrustLens Project. Trace the Origin. Verify the Evidence. Establish Trust.
+    </div>
+  </footer>
+
+  <script type="module">
+    import { NavbarController } from '../../js/components/navbar.js';
+    import { FileUploadComponent } from '../../js/components/file-upload.js';
+    import { Toast } from '../../js/components/toast.js';
+    import { apiClient } from '../../js/core/api-client.js';
+    import { API_ENDPOINTS } from '../../js/config/api-endpoints.js';
+    import { renderIndeterminateLoader } from '../../js/components/loading-state.js';
+    import { renderServiceUnavailableState } from '../../js/components/empty-state.js';
+
+    new NavbarController();
+
+    const uploader = new FileUploadComponent({
+      containerSelector: '#documentUploadZone',
+      category: 'document'
+    });
+
+    const form = document.querySelector('#verifyDocForm');
+    const resultBody = document.querySelector('#verificationResultBody');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const docCategory = document.querySelector('#docCategory').value;
+      const issuingOrg = document.querySelector('#issuingOrg').value.trim();
+      const docId = document.querySelector('#docId').value.trim();
+      const consentChecked = document.querySelector('#userConsentCheck').checked;
+      const file = uploader.getFile();
+
+      let hasError = false;
+
+      if (!docCategory) {
+        document.querySelector('#docCategoryError').style.display = 'block';
+        hasError = true;
+      } else {
+        document.querySelector('#docCategoryError').style.display = 'none';
+      }
+
+      if (!issuingOrg) {
+        document.querySelector('#issuingOrgError').style.display = 'block';
+        hasError = true;
+      } else {
+        document.querySelector('#issuingOrgError').style.display = 'none';
+      }
+
+      if (!docId) {
+        document.querySelector('#docIdError').style.display = 'block';
+        hasError = true;
+      } else {
+        document.querySelector('#docIdError').style.display = 'none';
+      }
+
+      if (!consentChecked) {
+        document.querySelector('#consentError').style.display = 'block';
+        hasError = true;
+      } else {
+        document.querySelector('#consentError').style.display = 'none';
+      }
+
+      if (!file) {
+        Toast.error('Please upload a document file to verify.');
+        return;
+      }
+
+      if (hasError) return;
+
+      // Show honest loading state
+      resultBody.innerHTML = renderIndeterminateLoader('Connecting to verification engine...');
+
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('category', docCategory);
+      formData.append('issuingOrganization', issuingOrg);
+      formData.append('documentId', docId);
+      formData.append('method', document.querySelector('input[name="verificationMethod"]:checked').value);
+
+      try {
+        const response = await apiClient.post(API_ENDPOINTS.VERIFICATION.OFFICIAL_DOCUMENT, formData);
+        // Genuine response display
+        resultBody.innerHTML = `
+          <div class="alert alert-success">
+            <strong>Verification Response Received:</strong>
+            <pre class="mt-2 text-xs font-mono">${JSON.stringify(response, null, 2)}</pre>
+          </div>
+        `;
+      } catch (err) {
+        // Display real unavailable / connection error - strictly no fabricated pass/fail!
+        resultBody.innerHTML = renderServiceUnavailableState({
+          serviceName: 'Verification Service (/api/v1/verification/official-document)'
+        });
+        Toast.error(err.message || 'Verification service not connected.');
+      }
+    });
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investigation Workspace – TrustLens</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js for real dashboard statistics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="mobile-nav-backdrop"></div>
+
+  <div class="app-shell">
+    
+    <!-- Collapsible Dashboard Sidebar -->
+    <aside class="sidebar" id="appSidebar" role="navigation" aria-label="User Workspace Navigation">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="d-flex items-center gap-2 brand-link">
+          <img src="../../assets/logo/trustlens-icon.svg" alt="TrustLens" style="height:32px;width:32px;" />
+          <span class="sidebar-brand-text font-bold text-base" style="letter-spacing:-0.02em;">Trust<span class="text-teal">Lens</span></span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar collapse">
+          <i data-lucide="chevron-left" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-heading">Investigation Workspaces</div>
+        <a href="overview.html" class="sidebar-nav-item active">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="sidebar-nav-text">Overview</span>
+        </a>
+        <a href="investigation.html" class="sidebar-nav-item">
+          <i data-lucide="scan"></i>
+          <span class="sidebar-nav-text">New Investigation</span>
+        </a>
+        <a href="image-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="image"></i>
+          <span class="sidebar-nav-text">Image Analysis</span>
+        </a>
+        <a href="video-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="film"></i>
+          <span class="sidebar-nav-text">Video Analysis</span>
+        </a>
+        <a href="document-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="file-check-2"></i>
+          <span class="sidebar-nav-text">Document Analysis</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Evidence &amp; Provenance</div>
+        <a href="source-discovery.html" class="sidebar-nav-item">
+          <i data-lucide="globe"></i>
+          <span class="sidebar-nav-text">Source Discovery</span>
+        </a>
+        <a href="reference-comparison.html" class="sidebar-nav-item">
+          <i data-lucide="split"></i>
+          <span class="sidebar-nav-text">Reference Comparison</span>
+        </a>
+        <a href="provenance.html" class="sidebar-nav-item">
+          <i data-lucide="git-branch"></i>
+          <span class="sidebar-nav-text">Provenance Explorer</span>
+        </a>
+        <a href="registry.html" class="sidebar-nav-item">
+          <i data-lucide="database"></i>
+          <span class="sidebar-nav-text">Trusted Registry</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Audits &amp; Intelligence</div>
+        <a href="history.html" class="sidebar-nav-item">
+          <i data-lucide="history"></i>
+          <span class="sidebar-nav-text">Investigation History</span>
+        </a>
+        <a href="reports.html" class="sidebar-nav-item">
+          <i data-lucide="file-text"></i>
+          <span class="sidebar-nav-text">Reports</span>
+        </a>
+        <a href="assistant.html" class="sidebar-nav-item">
+          <i data-lucide="bot"></i>
+          <span class="sidebar-nav-text">AI Assistant</span>
+        </a>
+        <a href="notifications.html" class="sidebar-nav-item">
+          <i data-lucide="bell"></i>
+          <span class="sidebar-nav-text">Notifications</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Account</div>
+        <a href="settings.html" class="sidebar-nav-item">
+          <i data-lucide="settings"></i>
+          <span class="sidebar-nav-text">Settings</span>
+        </a>
+        <a href="help.html" class="sidebar-nav-item">
+          <i data-lucide="help-circle"></i>
+          <span class="sidebar-nav-text">Help &amp; Support</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-nav-item w-100 text-danger" id="btnLogout" style="border:none;">
+          <i data-lucide="log-out"></i>
+          <span class="sidebar-nav-text">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Content Wrapper -->
+    <div class="main-wrapper">
+      
+      <!-- Topbar Navigation -->
+      <header class="topbar" role="banner">
+        <div class="topbar-left">
+          <button type="button" class="topbar-action-btn d-none mobile-menu-toggle" id="mobileSidebarToggle" aria-label="Open navigation drawer">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumbs" aria-label="Breadcrumb">
+            <span>Workspace</span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-active">Overview</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Global Search -->
+          <div class="topbar-search-input">
+            <i data-lucide="search"></i>
+            <input type="search" placeholder="Search investigations, SHA-256..." aria-label="Global search" />
+          </div>
+
+          <!-- Notification Bell -->
+          <a href="notifications.html" class="topbar-action-btn" aria-label="View notifications">
+            <i data-lucide="bell"></i>
+          </a>
+
+          <!-- Theme Switcher -->
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme">
+            <i data-lucide="moon"></i>
+          </button>
+
+          <!-- User Profile -->
+          <div class="user-profile-menu">
+            <div class="user-avatar" id="topbarUserInitials">TL</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Page Body -->
+      <main class="page-body" id="main-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Investigation Dashboard</h1>
+            <p class="page-subtitle">Real-time content verification status and cryptographic audit metrics.</p>
+          </div>
+          <div class="page-actions">
+            <a href="investigation.html" class="btn btn-primary btn-sm">
+              <i data-lucide="plus"></i> New Investigation
+            </a>
+          </div>
+        </div>
+
+        <!-- Connection Notice Banner (Honest State) -->
+        <div class="alert alert-info mb-6" id="backendStatusBanner">
+          <i data-lucide="info" style="flex-shrink:0;"></i>
+          <div class="text-xs">
+            <strong>Platform Status:</strong> Dashboard metrics reflect verified data retrieved from the Spring Boot API (<code class="font-mono">/api/v1/investigations</code>). If offline, zero values or empty states are strictly displayed without fabricated simulation.
+          </div>
+        </div>
+
+        <!-- Metric KPI Cards (Section 9) -->
+        <div class="grid-4 mb-6" id="kpiCardsContainer">
+          <!-- Card 1: Total Investigations -->
+          <div class="card p-4">
+            <div class="d-flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-secondary">TOTAL INVESTIGATIONS</span>
+              <div class="badge badge-unverified"><i data-lucide="layers" style="width:12px;height:12px;"></i></div>
+            </div>
+            <div class="font-bold text-2xl" id="kpiTotalInvestigations">—</div>
+            <div class="text-xs text-muted mt-1">Confirmed backend records</div>
+          </div>
+
+          <!-- Card 2: Verified Provenance -->
+          <div class="card p-4">
+            <div class="d-flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-secondary">VERIFIED PROVENANCE</span>
+              <div class="badge badge-verified"><i data-lucide="shield-check" style="width:12px;height:12px;"></i></div>
+            </div>
+            <div class="font-bold text-2xl text-success" id="kpiVerifiedProvenance">—</div>
+            <div class="text-xs text-muted mt-1">Cryptographically authenticated</div>
+          </div>
+
+          <!-- Card 3: Integrity Mismatches -->
+          <div class="card p-4">
+            <div class="d-flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-secondary">INTEGRITY MISMATCHES</span>
+              <div class="badge badge-mismatch"><i data-lucide="alert-octagon" style="width:12px;height:12px;"></i></div>
+            </div>
+            <div class="font-bold text-2xl text-danger" id="kpiIntegrityMismatches">—</div>
+            <div class="text-xs text-muted mt-1">Hash / signature conflicts</div>
+          </div>
+
+          <!-- Card 4: Suspicious Content -->
+          <div class="card p-4">
+            <div class="d-flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-secondary">SUSPICIOUS CONTENT</span>
+              <div class="badge badge-suspicious"><i data-lucide="alert-triangle" style="width:12px;height:12px;"></i></div>
+            </div>
+            <div class="font-bold text-2xl text-warning" id="kpiSuspiciousContent">—</div>
+            <div class="text-xs text-muted mt-1">Forensic anomaly detected</div>
+          </div>
+        </div>
+
+        <!-- Additional Secondary Metric Strip -->
+        <div class="grid-2 mb-6">
+          <div class="card p-3 d-flex items-center justify-between">
+            <span class="text-xs text-secondary">Pending In-Flight Investigations:</span>
+            <strong class="font-mono text-sm" id="kpiPendingInvestigations">—</strong>
+          </div>
+          <div class="card p-3 d-flex items-center justify-between">
+            <span class="text-xs text-secondary">Unverified / Inconclusive Assets:</span>
+            <strong class="font-mono text-sm" id="kpiUnverifiedContent">—</strong>
+          </div>
+        </div>
+
+        <!-- Charts Section (Strict: Empty state if no data) -->
+        <div class="grid-2 mb-6">
+          <!-- Chart 1: Analysis Activity -->
+          <div class="card p-5">
+            <h3 class="card-title text-sm mb-4">
+              <i data-lucide="activity" class="text-teal"></i> Investigation Activity
+            </h3>
+            <div style="height:240px;position:relative;">
+              <canvas id="activityChartCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2: Content Type Distribution -->
+          <div class="card p-5">
+            <h3 class="card-title text-sm mb-4">
+              <i data-lucide="pie-chart" class="text-teal"></i> Media Type Distribution
+            </h3>
+            <div style="height:240px;position:relative;">
+              <canvas id="mediaDistributionChartCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Investigations Table Section -->
+        <div class="card mb-6">
+          <div class="card-header">
+            <h3 class="card-title text-sm">
+              <i data-lucide="clock" class="text-teal"></i> Recent Investigations
+            </h3>
+            <a href="history.html" class="btn btn-outline btn-sm">View All History &rarr;</a>
+          </div>
+          <div class="card-body p-0" id="recentInvestigationsContainer">
+            <!-- Table dynamically populated or rendered with genuine empty state -->
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SidebarController } from '../../js/components/sidebar.js';
+    import { NavbarController } from '../../js/components/navbar.js';
+    import { ChartComponent } from '../../js/components/chart.js';
+    import { DataTableComponent } from '../../js/components/data-table.js';
+    import { apiClient } from '../../js/core/api-client.js';
+    import { API_ENDPOINTS } from '../../js/config/api-endpoints.js';
+    import { AuthService } from '../../js/core/auth.js';
+    import { sessionManager } from '../../js/core/session.js';
+    import { InvestigationService } from '../../js/services/investigation-service.js';
+    import { Toast } from '../../js/components/toast.js';
+
+    new SidebarController();
+    new NavbarController();
+
+    // Enforce authentication on workspace route
+    await sessionManager.enforceRouteAccess();
+
+    // Logout Handler
+    document.querySelector('#btnLogout').addEventListener('click', async () => {
+      await AuthService.logout();
+      window.location.href = '../auth/login.html';
+    });
+
+    const activityChart = new ChartComponent('#activityChartCanvas', { type: 'line' });
+    const distributionChart = new ChartComponent('#mediaDistributionChartCanvas', { type: 'doughnut' });
+
+    const recentTable = new DataTableComponent({
+      containerSelector: '#recentInvestigationsContainer',
+      columns: [
+        { label: 'Asset / Title', render: (row) => `<strong>${row.title || row.fileName || 'Untitled'}</strong><div class="text-xs text-muted font-mono">${row.id || '—'}</div>` },
+        { label: 'Category', render: (row) => `<span class="badge badge-unverified">${row.contentCategory || row.category || 'Unknown'}</span>` },
+        { label: 'Assessment', render: (row) => {
+          const assess = row.authenticityAssessment || row.assessment || 'UNVERIFIED';
+          const badgeClass = assess.includes('VERIFIED') ? 'badge-verified' : (assess.includes('MANIPULATED') || assess.includes('SUSPICIOUS') ? 'badge-suspicious' : (assess.includes('MISMATCH') ? 'badge-mismatch' : 'badge-unverified'));
+          return `<span class="badge ${badgeClass}">${assess.replace(/_/g, ' ')}</span>`;
+        }},
+        { label: 'Asset Ref', render: (row) => `<code class="font-mono text-xs">${(row.assetId || row.sha256Hash || row.hash || '').substring(0, 16)}...</code>` },
+        { label: 'Created At', render: (row) => row.createdAt ? new Date(row.createdAt).toLocaleDateString() : '—' },
+        { label: 'Action', render: (row) => `<a href="results.html?id=${row.id}" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:11px;">View Dossier</a>` }
+      ],
+      emptyStateOptions: {
+        icon: 'inbox',
+        title: 'No Investigations Yet',
+        description: 'You have not submitted any images, videos or documents for forensic analysis.',
+        actionText: 'Start Your First Investigation',
+        actionHref: 'investigation.html'
+      }
+    });
+
+    // Fetch Dashboard Data from Real Backend
+    async function loadDashboard() {
+      try {
+        const stats = await InvestigationService.getDashboardStats();
+        
+        // Populate KPI cards with genuine values calculated from database
+        document.querySelector('#kpiTotalInvestigations').textContent = stats.total ?? 0;
+        document.querySelector('#kpiVerifiedProvenance').textContent = stats.verified ?? 0;
+        document.querySelector('#kpiIntegrityMismatches').textContent = stats.mismatches ?? 0;
+        document.querySelector('#kpiSuspiciousContent').textContent = stats.suspicious ?? 0;
+        document.querySelector('#kpiPendingInvestigations').textContent = stats.pending ?? 0;
+        document.querySelector('#kpiUnverifiedContent').textContent = stats.unverified ?? 0;
+
+        // Render charts if user has genuine data
+        activityChart.render(stats.activityData);
+        distributionChart.render(stats.distributionData);
+
+        const recentList = await apiClient.get(API_ENDPOINTS.INVESTIGATIONS.LIST, { size: 5 });
+        const items = recentList && (recentList.items || recentList.content) ? (recentList.items || recentList.content) : [];
+        recentTable.setData(items);
+
+      } catch (err) {
+        // Honest system state: Display "0" confirmed or "Service not connected"
+        document.querySelector('#kpiTotalInvestigations').textContent = 'Service offline';
+        document.querySelector('#kpiVerifiedProvenance').textContent = '—';
+        document.querySelector('#kpiIntegrityMismatches').textContent = '—';
+        document.querySelector('#kpiSuspiciousContent').textContent = '—';
+        document.querySelector('#kpiPendingInvestigations').textContent = '—';
+        document.querySelector('#kpiUnverifiedContent').textContent = '—';
+
+        activityChart.render(null);
+        distributionChart.render(null);
+        recentTable.setData([]);
+      }
+    }
+
+    loadDashboard();
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

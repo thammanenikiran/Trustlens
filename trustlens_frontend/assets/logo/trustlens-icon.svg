@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" width="48" height="48" aria-label="TrustLens Icon">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1729"/>
+      <stop offset="100%" stop-color="#142C49"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <filter id="subtleGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0D9488" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Shield Base -->
+  <path d="M24 3L6 10V22C6 32.5 13.7 42.2 24 45C34.3 42.2 42 32.5 42 22V10L24 3Z" 
+        fill="url(#shieldGrad)" stroke="#0D9488" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Subtle Digital Provenance / Fingerprint concentric lens arches -->
+  <path d="M16 23C16 18.58 19.58 15 24 15C28.42 15 32 18.58 32 23" 
+        stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 3"/>
+  <path d="M12 24C12 17.37 17.37 12 24 12C30.63 12 36 17.37 36 24" 
+        stroke="#2DD4BF" stroke-opacity="0.2" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 3"/>
+  <path d="M20 23C20 20.79 21.79 19 24 19C26.21 19 28 20.79 28 23" 
+        stroke="#2DD4BF" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Core Verification Lens Checkmark -->
+  <circle cx="24" cy="25" r="9" fill="#0B1729" stroke="url(#tealGrad)" stroke-width="1.5" filter="url(#subtleGlow)"/>
+  <path d="M20 25L23 28L28.5 21.5" 
+        stroke="#2DD4BF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works – TrustLens Provenance &amp; Verification</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="public-header">
+    <div class="container">
+      <div class="public-nav-inner">
+        <a href="../../index.html" class="brand-link">
+          <img src="../../assets/logo/trustlens-logo.svg" alt="TrustLens" />
+        </a>
+        <nav class="nav-menu">
+          <a href="../../index.html" class="nav-link">Home</a>
+          <a href="../user/investigation.html" class="nav-link">Analyze Content</a>
+          <a href="how-it-works.html" class="nav-link active">How It Works</a>
+          <a href="solutions.html" class="nav-link">Solutions</a>
+          <a href="verify-document.html" class="nav-link">Verify Document</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        <div class="nav-actions">
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <a href="../auth/login.html" class="btn btn-outline btn-sm">Sign In</a>
+          <a href="../auth/register.html" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="py-12" style="background:var(--color-surface);border-bottom:1px solid var(--color-border);">
+    <div class="container text-center">
+      <div class="hero-tagline-badge mb-3">Verification Architecture</div>
+      <h1 class="text-3xl font-extrabold mb-3">The Science of Content Provenance</h1>
+      <p class="text-secondary" style="max-width:680px;margin:0 auto;">
+        Discover how TrustLens replaces unreliable heuristic detection with systematic cryptographic attribution, source discovery, and multi-layered forensic inspection.
+      </p>
+    </div>
+  </section>
+
+  <!-- Five Stages Deep Dive -->
+  <section class="py-16">
+    <div class="container">
+      <div class="d-flex flex-column gap-6" style="max-width:920px;margin:0 auto;">
+
+        <!-- Stage 1 -->
+        <div class="card p-6">
+          <div class="d-flex items-center gap-3 mb-3">
+            <span class="badge badge-verified" style="font-size:14px;padding:6px 12px;">Stage 1</span>
+            <h3 class="font-bold text-xl m-0">Multimodal Ingestion &amp; Cryptographic Fingerprinting</h3>
+          </div>
+          <p class="text-sm text-secondary mb-3">
+            When content is submitted (image, video, or official document), the frontend generates an immediate client-side digest reference and securely transfers the binary stream to the backend. The backend computes immutable SHA-256 and perceptual pHash fingerprints before any processing occurs.
+          </p>
+          <ul class="text-xs text-muted d-flex flex-column gap-1">
+            <li>&bull; Strict validation of magic bytes and container schemas</li>
+            <li>&bull; Safe preview generation without executing active document payloads</li>
+            <li>&bull; Cryptographic hash assignment for immutable audit referencing</li>
+          </ul>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="card p-6">
+          <div class="d-flex items-center gap-3 mb-3">
+            <span class="badge badge-verified" style="font-size:14px;padding:6px 12px;">Stage 2</span>
+            <h3 class="font-bold text-xl m-0">Forensic &amp; Metadata Evidence Extraction</h3>
+          </div>
+          <p class="text-sm text-secondary mb-3">
+            Specialized machine learning and forensic pipelines evaluate physical and digital signatures within the media:
+          </p>
+          <div class="grid-3 text-xs mb-3">
+            <div class="p-3" style="background:var(--color-surface-subtle);border-radius:var(--radius-md);">
+              <strong class="text-primary d-block mb-1">Image Forensics</strong>
+              Error Level Analysis (ELA), noise inconsistency mapping, clone-detection (copy-move), and splice boundary analysis.
+            </div>
+            <div class="p-3" style="background:var(--color-surface-subtle);border-radius:var(--radius-md);">
+              <strong class="text-primary d-block mb-1">Video Forensics</strong>
+              Keyframe extraction, temporal frame consistency, facial boundary blending, audio-visual lip-sync verification.
+            </div>
+            <div class="p-3" style="background:var(--color-surface-subtle);border-radius:var(--radius-md);">
+              <strong class="text-primary d-block mb-1">Document Verification</strong>
+              High-resolution OCR, layout and font metric alignment, digital signature X.509 chain validation, QR code payload validation.
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 3 -->
+        <div class="card p-6">
+          <div class="d-flex items-center gap-3 mb-3">
+            <span class="badge badge-verified" style="font-size:14px;padding:6px 12px;">Stage 3</span>
+            <h3 class="font-bold text-xl m-0">Automated Internet Source Discovery</h3>
+          </div>
+          <p class="text-sm text-secondary mb-3">
+            With explicit user authorization, reverse search routines query indexed web repositories and public archives to discover candidate source images and early publication records. 
+          </p>
+          <div class="alert alert-warning m-0">
+            <i data-lucide="alert-triangle" style="flex-shrink:0;"></i>
+            <div class="text-xs">
+              <strong>Methodological Caution:</strong> TrustLens never assumes the earliest discovered web occurrence is the original author without supporting cryptographic or attestation evidence.
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 4 -->
+        <div class="card p-6">
+          <div class="d-flex items-center gap-3 mb-3">
+            <span class="badge badge-verified" style="font-size:14px;padding:6px 12px;">Stage 4</span>
+            <h3 class="font-bold text-xl m-0">Interactive Provenance Graph Construction</h3>
+          </div>
+          <p class="text-sm text-secondary mb-3">
+            Discovered evidence, C2PA content credential manifests, registered issuer records, and transformation versions are assembled into an interactive Cytoscape graph. Users can trace parents, modifications, signers, and verification milestones.
+          </p>
+        </div>
+
+        <!-- Stage 5 -->
+        <div class="card p-6">
+          <div class="d-flex items-center gap-3 mb-3">
+            <span class="badge badge-verified" style="font-size:14px;padding:6px 12px;">Stage 5</span>
+            <h3 class="font-bold text-xl m-0">Defensible Evidence Report Generation</h3>
+          </div>
+          <p class="text-sm text-secondary mb-3">
+            Rather than reducing complex forensic reality to an arbitrary "92% real" score, TrustLens publishes an explainable investigation dossier documenting verified attributes, observed anomalies, and documented limitations.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="public-footer">
+    <div class="container text-center text-xs" style="color:#94A3B8;">
+      &copy; 2026 TrustLens Project. Trace the Origin. Verify the Evidence. Establish Trust.
+    </div>
+  </footer>
+
+  <script type="module">
+    import { NavbarController } from '../../js/components/navbar.js';
+    new NavbarController();
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

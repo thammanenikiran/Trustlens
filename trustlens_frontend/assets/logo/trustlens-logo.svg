@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" fill="none" width="240" height="48" aria-label="TrustLens Logo">
+  <defs>
+    <linearGradient id="shieldGradLogo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1729"/>
+      <stop offset="100%" stop-color="#142C49"/>
+    </linearGradient>
+    <linearGradient id="tealGradLogo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Icon Mark -->
+  <g transform="translate(2, 2)">
+    <path d="M22 2L4 9V20C4 29.5 11.5 38.2 22 41C32.5 38.2 40 29.5 40 20V9L22 2Z" 
+          fill="url(#shieldGradLogo)" stroke="#0D9488" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M14 21C14 16.58 17.58 13 22 13C26.42 13 30 16.58 30 21" 
+          stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 2"/>
+    <path d="M10 22C10 15.37 15.37 10 22 10C28.63 10 34 15.37 34 22" 
+          stroke="#2DD4BF" stroke-opacity="0.2" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 2"/>
+    <circle cx="22" cy="23" r="8" fill="#0B1729" stroke="url(#tealGradLogo)" stroke-width="1.5"/>
+    <path d="M18.5 23L21 25.5L25.5 19.5" 
+          stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="56" y="27" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="21" font-weight="800" letter-spacing="-0.5" fill="currentColor">
+    Trust<tspan fill="#0D9488">Lens</tspan>
+  </text>
+  <text x="57" y="38" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="600" letter-spacing="1.5" fill="#64748B">
+    CONTENT PROVENANCE
+  </text>
+</svg>

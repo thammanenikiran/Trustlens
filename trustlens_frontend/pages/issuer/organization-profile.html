@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organization Profile – TrustLens Issuer</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="mobile-nav-backdrop"></div>
+
+  <div class="app-shell">
+    
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="d-flex items-center gap-2 brand-link">
+          <img src="../../assets/logo/trustlens-icon.svg" alt="TrustLens" style="height:32px;width:32px;" />
+          <span class="sidebar-brand-text font-bold text-base">Trust<span class="text-teal">Issuer</span></span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar collapse"><i data-lucide="chevron-left" style="width:16px;height:16px;"></i></button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-heading">Issuer Administration</div>
+        <a href="overview.html" class="sidebar-nav-item"><i data-lucide="layout-dashboard"></i><span class="sidebar-nav-text">Overview</span></a>
+        <a href="register-document.html" class="sidebar-nav-item"><i data-lucide="file-plus"></i><span class="sidebar-nav-text">Register Document</span></a>
+        <a href="bulk-registration.html" class="sidebar-nav-item"><i data-lucide="upload-cloud"></i><span class="sidebar-nav-text">Bulk Registration</span></a>
+        <a href="registered-documents.html" class="sidebar-nav-item"><i data-lucide="folder-check"></i><span class="sidebar-nav-text">Registered Documents</span></a>
+        <a href="verification-requests.html" class="sidebar-nav-item"><i data-lucide="clipboard-check"></i><span class="sidebar-nav-text">Verification Requests</span></a>
+        <a href="revoked-documents.html" class="sidebar-nav-item"><i data-lucide="file-x"></i><span class="sidebar-nav-text">Revoked Documents</span></a>
+
+        <div class="sidebar-nav-heading">Organization</div>
+        <a href="organization-profile.html" class="sidebar-nav-item active"><i data-lucide="building"></i><span class="sidebar-nav-text">Organization Profile</span></a>
+        <a href="reports.html" class="sidebar-nav-item"><i data-lucide="file-text"></i><span class="sidebar-nav-text">Reports</span></a>
+        <a href="settings.html" class="sidebar-nav-item"><i data-lucide="settings"></i><span class="sidebar-nav-text">Settings</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../auth/login.html" class="sidebar-nav-item w-100 text-danger"><i data-lucide="log-out"></i><span class="sidebar-nav-text">Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-action-btn d-none mobile-menu-toggle" id="mobileSidebarToggle" aria-label="Open menu"><i data-lucide="menu"></i></button>
+          <div class="breadcrumbs">
+            <span>Issuer Portal</span><span class="breadcrumb-separator">/</span><span class="breadcrumb-active">Organization Profile</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+          <div class="user-profile-menu"><div class="user-avatar" style="background:#064E3B;color:#34D399;">UN</div></div>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Institution Profile &amp; Signing Credentials</h1>
+            <p class="page-subtitle">Accreditation status, registrar identity, and cryptographic public key parameters.</p>
+          </div>
+        </div>
+
+        <div class="row g-6" style="max-width:960px;">
+          <div class="col-lg-7">
+            <div class="card p-6 mb-6">
+              <h3 class="font-bold text-base mb-4 d-flex items-center gap-2">
+                <i data-lucide="building-2" class="text-teal"></i> Institutional Identity
+              </h3>
+              <form id="orgProfileForm" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="orgName">Organization / University Name</label>
+                  <input type="text" id="orgName" class="form-control" value="State University Registrar" />
+                </div>
+                <div class="row">
+                  <div class="col-sm-6 form-group">
+                    <label class="form-label" for="orgDomain">Official Academic Domain</label>
+                    <input type="text" id="orgDomain" class="form-control" value="registrar.stateuniversity.edu" />
+                  </div>
+                  <div class="col-sm-6 form-group">
+                    <label class="form-label" for="orgCountry">Jurisdiction</label>
+                    <input type="text" id="orgCountry" class="form-control" value="United States / Accredited" />
+                  </div>
+                </div>
+                <div class="form-group mb-4">
+                  <label class="form-label" for="orgSigner">Chief Registrar / Authorized Signer</label>
+                  <input type="text" id="orgSigner" class="form-control" value="Office of the Academic Registrar" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Update Profile Details</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <!-- Issuer Accreditation Status -->
+            <div class="card p-5 mb-4">
+              <h4 class="font-bold text-xs uppercase text-teal mb-2">Accreditation Clearance</h4>
+              <div class="d-flex items-center gap-2 mb-2">
+                <span class="badge badge-verified">Approved Institutional Issuer</span>
+              </div>
+              <p class="text-xs text-secondary leading-relaxed mb-0">
+                Authorized by TrustLens Governance Committee to publish binding cryptographic certificate attestations.
+              </p>
+            </div>
+
+            <!-- Public Signing Key -->
+            <div class="card p-5">
+              <h4 class="font-bold text-xs uppercase text-secondary mb-2">Public Key Manifest</h4>
+              <pre class="font-mono text-xs p-2 m-0" style="background:var(--color-surface-subtle);border-radius:var(--radius-sm);overflow-x:auto;">
+-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A
+MIIBCgKCAQEA3f6g...
+-----END PUBLIC KEY-----
+              </pre>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SidebarController } from '../../js/components/sidebar.js';
+    import { NavbarController } from '../../js/components/navbar.js';
+    import { Toast } from '../../js/components/toast.js';
+
+    new SidebarController();
+    new NavbarController();
+
+    document.querySelector('#orgProfileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      Toast.success('Profile changes dispatched to backend.');
+    });
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

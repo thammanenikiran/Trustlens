@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investigation Results Dossier – TrustLens</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="mobile-nav-backdrop"></div>
+
+  <div class="app-shell">
+    
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="d-flex items-center gap-2 brand-link">
+          <img src="../../assets/logo/trustlens-icon.svg" alt="TrustLens" style="height:32px;width:32px;" />
+          <span class="sidebar-brand-text font-bold text-base">Trust<span class="text-teal">Lens</span></span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar collapse">
+          <i data-lucide="chevron-left" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-heading">Investigation Workspaces</div>
+        <a href="overview.html" class="sidebar-nav-item">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="sidebar-nav-text">Overview</span>
+        </a>
+        <a href="investigation.html" class="sidebar-nav-item">
+          <i data-lucide="scan"></i>
+          <span class="sidebar-nav-text">New Investigation</span>
+        </a>
+        <a href="image-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="image"></i>
+          <span class="sidebar-nav-text">Image Analysis</span>
+        </a>
+        <a href="video-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="film"></i>
+          <span class="sidebar-nav-text">Video Analysis</span>
+        </a>
+        <a href="document-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="file-check-2"></i>
+          <span class="sidebar-nav-text">Document Analysis</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Evidence &amp; Provenance</div>
+        <a href="source-discovery.html" class="sidebar-nav-item">
+          <i data-lucide="globe"></i>
+          <span class="sidebar-nav-text">Source Discovery</span>
+        </a>
+        <a href="reference-comparison.html" class="sidebar-nav-item">
+          <i data-lucide="split"></i>
+          <span class="sidebar-nav-text">Reference Comparison</span>
+        </a>
+        <a href="provenance.html" class="sidebar-nav-item">
+          <i data-lucide="git-branch"></i>
+          <span class="sidebar-nav-text">Provenance Explorer</span>
+        </a>
+        <a href="registry.html" class="sidebar-nav-item">
+          <i data-lucide="database"></i>
+          <span class="sidebar-nav-text">Trusted Registry</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Audits &amp; Intelligence</div>
+        <a href="history.html" class="sidebar-nav-item">
+          <i data-lucide="history"></i>
+          <span class="sidebar-nav-text">Investigation History</span>
+        </a>
+        <a href="reports.html" class="sidebar-nav-item active">
+          <i data-lucide="file-text"></i>
+          <span class="sidebar-nav-text">Reports</span>
+        </a>
+        <a href="assistant.html" class="sidebar-nav-item">
+          <i data-lucide="bot"></i>
+          <span class="sidebar-nav-text">AI Assistant</span>
+        </a>
+        <a href="notifications.html" class="sidebar-nav-item">
+          <i data-lucide="bell"></i>
+          <span class="sidebar-nav-text">Notifications</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Account</div>
+        <a href="settings.html" class="sidebar-nav-item">
+          <i data-lucide="settings"></i>
+          <span class="sidebar-nav-text">Settings</span>
+        </a>
+        <a href="help.html" class="sidebar-nav-item">
+          <i data-lucide="help-circle"></i>
+          <span class="sidebar-nav-text">Help &amp; Support</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../auth/login.html" class="sidebar-nav-item w-100 text-danger">
+          <i data-lucide="log-out"></i>
+          <span class="sidebar-nav-text">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-action-btn d-none mobile-menu-toggle" id="mobileSidebarToggle" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumbs">
+            <span>Workspace</span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-active">Investigation Results Dossier</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="user-profile-menu">
+            <div class="user-avatar">TL</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Evidence-Based Investigation Dossier</h1>
+            <p class="page-subtitle" id="investigationSubtitle">Dossier ID: Awaiting identifier query...</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="btnExportJson">
+              <i data-lucide="code"></i> Export JSON
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnDownloadPdf">
+              <i data-lucide="download"></i> Download Audit PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Investigation Results Container (Section 18) -->
+        <div id="resultsDossierContainer">
+          <!-- Populated from backend or displayed with honest empty / unavailable state -->
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SidebarController } from '../../js/components/sidebar.js';
+    import { NavbarController } from '../../js/components/navbar.js';
+    import { apiClient } from '../../js/core/api-client.js';
+    import { API_ENDPOINTS } from '../../js/config/api-endpoints.js';
+    import { Toast } from '../../js/components/toast.js';
+    import { renderEmptyState, renderServiceUnavailableState } from '../../js/components/empty-state.js';
+    import { renderIndeterminateLoader } from '../../js/components/loading-state.js';
+
+    new SidebarController();
+    new NavbarController();
+
+    const container = document.querySelector('#resultsDossierContainer');
+    const params = new URLSearchParams(window.location.search);
+    const investigationId = params.get('id');
+
+    async function loadResults() {
+      if (!investigationId) {
+        container.innerHTML = renderEmptyState({
+          icon: 'file-search',
+          title: 'No Investigation Specified',
+          description: 'Please select an investigation from your history or launch a new investigation to view findings.',
+          actionText: 'View Investigation History',
+          actionHref: 'history.html'
+        });
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons({ root: container });
+        return;
+      }
+
+      document.querySelector('#investigationSubtitle').textContent = `Dossier Reference: ${investigationId}`;
+      container.innerHTML = renderIndeterminateLoader('Retrieving verified forensic findings from backend API...');
+
+      try {
+        // Fetch full structured report from Spring Boot backend
+        const report = await apiClient.get(API_ENDPOINTS.REPORTS.BY_INVESTIGATION(investigationId));
+
+        const inv = report.investigation || {};
+        const assessment = (report.authenticityAssessment || inv.authenticityAssessment || 'UNVERIFIED').replace(/_/g, ' ');
+        const assessmentKey = (report.authenticityAssessment || inv.authenticityAssessment || '').toUpperCase();
+
+        const assessmentClassMap = {
+          'VERIFIED_PROVENANCE': 'badge-verified',
+          'INTEGRITY_VERIFIED': 'badge-verified',
+          'INTEGRITY_MISMATCH': 'badge-mismatch',
+          'POTENTIALLY_MANIPULATED': 'badge-suspicious',
+          'POTENTIALLY_MISLEADING': 'badge-suspicious',
+          'UNVERIFIED': 'badge-unverified',
+          'INCONCLUSIVE': 'badge-inconclusive',
+          'FAILED': 'badge-failed'
+        };
+
+        const assessmentBadgeClass = assessmentClassMap[assessmentKey] || 'badge-unverified';
+        const filename = report.submittedFilename || inv.title || 'Investigation Record';
+        const sha256 = report.submittedSha256 || 'Not computed';
+        const mimeType = report.submittedMimeType || '—';
+        const fileSizeStr = report.submittedFileSize ? `${(report.submittedFileSize / 1024).toFixed(1)} KB` : '—';
+        const createdAt = inv.createdAt ? new Date(inv.createdAt).toLocaleString() : '—';
+        const category = inv.contentCategory || '—';
+        const summary = report.assessmentSummary || 'Forensic analysis completed. Detailed evidentiary findings listed below.';
+
+        // Evidence items formatting
+        const evidenceItems = Array.isArray(report.evidenceItems) ? report.evidenceItems : [];
+        const evidenceCardsHtml = evidenceItems.length > 0 ? evidenceItems.map(item => `
+          <div class="card p-4 mb-3" style="background:var(--color-surface);border-left:3px solid var(--color-teal);">
+            <div class="d-flex items-center justify-between mb-2">
+              <span class="badge badge-unverified" style="font-size:10px;text-transform:uppercase;">${item.category || 'EVIDENCE'}</span>
+              <span class="text-xs text-muted font-mono">${item.source || 'Engine Finding'}</span>
+            </div>
+            <div class="text-sm font-semibold mb-1">${item.finding || 'Analysis observation recorded.'}</div>
+            ${item.limitations ? `<div class="text-xs text-muted mt-1"><em>Scope Note: ${item.limitations}</em></div>` : ''}
+          </div>
+        `).join('') : '<p class="text-xs text-muted">No individual evidence items registered for this run.</p>';
+
+        // Provenance timeline events formatting
+        const timeline = Array.isArray(report.provenanceTimeline) ? report.provenanceTimeline : [];
+        const timelineHtml = timeline.length > 0 ? `
+          <div class="card p-5 mb-6">
+            <h3 class="font-bold text-sm mb-3 d-flex items-center gap-2">
+              <i data-lucide="git-branch" class="text-teal"></i> Cryptographic Provenance Ledger Timeline
+            </h3>
+            <div class="provenance-timeline">
+              ${timeline.map(ev => `
+                <div class="p-3 mb-2" style="background:var(--color-surface-subtle);border-radius:var(--radius-md);">
+                  <div class="d-flex items-center justify-between mb-1">
+                    <strong class="text-xs text-teal font-mono">#${ev.sequenceNumber || 1} ${ev.eventType || 'EVENT'}</strong>
+                    <span class="text-xs text-muted">${ev.createdAt ? new Date(ev.createdAt).toLocaleTimeString() : ''}</span>
+                  </div>
+                  <div class="text-xs text-secondary mb-1">${ev.sourceInfo || ''}</div>
+                  <div class="text-xs font-mono text-muted" style="word-break:break-all;">Hash: ${ev.outputHash || ev.currentEventHash || '—'}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        // Limitations formatting
+        const limitations = Array.isArray(report.limitations) && report.limitations.length > 0
+          ? report.limitations
+          : ['Forensic findings represent algorithmic measurements and are distinct from absolute legal proofs.'];
+
+        container.innerHTML = `
+          <!-- Overview Assessment Header Card -->
+          <div class="card p-6 mb-6">
+            <div class="d-flex items-start justify-between flex-wrap gap-4 mb-4">
+              <div>
+                <span class="badge ${assessmentBadgeClass} mb-2" style="font-size:13px;padding:4px 10px;">
+                  ${assessment}
+                </span>
+                <h2 class="text-xl font-bold m-0">${filename}</h2>
+                <div class="text-xs text-muted mt-1 font-mono">SHA-256: <code>${sha256}</code></div>
+              </div>
+              <div class="text-right">
+                <div class="text-xs text-muted">Submitted: <strong>${createdAt}</strong></div>
+                <div class="text-xs text-muted">Category: <strong>${category}</strong></div>
+                <div class="text-xs text-muted">Format: <strong>${mimeType} (${fileSizeStr})</strong></div>
+              </div>
+            </div>
+
+            <div class="p-4" style="background:var(--color-surface-subtle);border-radius:var(--radius-md);">
+              <h4 class="font-bold text-xs uppercase text-teal mb-1">Executive Summary</h4>
+              <p class="text-sm text-secondary m-0">${summary}</p>
+            </div>
+          </div>
+
+          <!-- Structured Evidence Findings Strip -->
+          <div class="row g-4 mb-6">
+            <div class="col-md-7">
+              <div class="card p-5 h-100">
+                <h3 class="font-bold text-sm mb-3 d-flex items-center gap-2">
+                  <i data-lucide="shield-alert" class="text-teal"></i> Multi-Engine Forensic Findings
+                </h3>
+                <div class="d-flex flex-column gap-1">
+                  ${evidenceCardsHtml}
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-5">
+              <div class="card p-5 h-100">
+                <h3 class="font-bold text-sm mb-3 d-flex items-center gap-2">
+                  <i data-lucide="file-check" class="text-teal"></i> Verification Attestations
+                </h3>
+                <div class="text-xs d-flex flex-column gap-3">
+                  <div>
+                    <strong>SHA-256 Bitstream Integrity:</strong>
+                    <div class="text-success mt-1"><i data-lucide="check-circle" style="width:14px;height:14px;display:inline;"></i> Calculated and logged to provenance chain</div>
+                  </div>
+                  <div>
+                    <strong>Analysis Completeness:</strong>
+                    <div>${report.isPartial ? '<span class="badge badge-pending">Partial Report</span>' : '<span class="badge badge-verified">Full Multi-Engine Synthesis</span>'}</div>
+                  </div>
+                  <div>
+                    <strong>Recommended Actions:</strong>
+                    <ul class="m-0 pl-4 mt-1">
+                      ${(report.recommendedNextActions || ['Archive official verification report.']).map(a => `<li>${a}</li>`).join('')}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          ${timelineHtml}
+
+          <!-- Honest Limitations Strip -->
+          <div class="alert alert-info">
+            <i data-lucide="info" style="flex-shrink:0;"></i>
+            <div class="text-xs">
+              <strong>Objective Limitations &amp; Scope:</strong>
+              <ul class="m-0 pl-3 mt-1">
+                ${limitations.map(lim => `<li>${lim}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+
+        // Bind export actions
+        document.querySelector('#btnExportJson').onclick = () => {
+          window.open(`/api/v1/reports/${investigationId}/download?format=json`, '_blank');
+        };
+
+        document.querySelector('#btnDownloadPdf').onclick = () => {
+          window.open(`/api/v1/reports/${investigationId}/download?format=pdf`, '_blank');
+        };
+
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons({ root: container });
+        }
+      } catch (err) {
+        container.innerHTML = renderServiceUnavailableState({
+          serviceName: 'Investigation Report Service (/api/v1/reports/' + investigationId + ')'
+        });
+        Toast.error(err.message || 'Report service offline.');
+      }
+    }
+
+    loadResults();
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

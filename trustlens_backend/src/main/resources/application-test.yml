@@ -1,0 +1,43 @@
+spring:
+  config:
+    activate:
+      on-profile: test
+  datasource:
+    url: jdbc:h2:mem:trustlens_test;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  flyway:
+    enabled: false
+  mail:
+    host: localhost
+    port: 25
+
+management:
+  health:
+    mail:
+      enabled: false
+
+trustlens:
+  storage:
+    type: local
+    local:
+      root-dir: ./target/test-storage
+  security:
+    session:
+      cookie-secure: false
+  mail:
+    enabled: false
+  admin:
+    provision-email: admin@test.com
+    provision-password: TestAdminSecret123!
+
+logging:
+  level:
+    root: WARN
+    com.trustlens: INFO

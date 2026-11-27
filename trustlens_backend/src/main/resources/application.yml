@@ -1,0 +1,128 @@
+spring:
+  application:
+    name: trustlens-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 105MB
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8080}
+  tomcat:
+    max-swallow-size: -1
+    max-http-form-post-size: 110MB
+  servlet:
+    session:
+      cookie:
+        name: ${SESSION_COOKIE_NAME:TRUSTLENS_SESSION}
+        http-only: true
+        secure: ${SESSION_COOKIE_SECURE:false}
+        same-site: ${SESSION_COOKIE_SAME_SITE:Lax}
+        path: /
+      timeout: ${SESSION_TIMEOUT_MINUTES:60}m
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+    include-exception: false
+
+# Springdoc OpenAPI / Swagger Configuration
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+    tryItOutEnabled: true
+    csrf:
+      enabled: true
+      cookie-name: XSRF-TOKEN
+      header-name: X-XSRF-TOKEN
+
+# Actuator Health & Metrics
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+      probes:
+        enabled: true
+  health:
+    mail:
+      enabled: false
+
+# TrustLens Application Custom Configuration
+trustlens:
+  api-prefix: /api/v1
+  security:
+    cors:
+      allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173,http://localhost:8080,http://127.0.0.1:8080}
+      allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+      allowed-headers: "*"
+      allow-credentials: true
+      max-age: 3600
+    session:
+      cookie-name: ${SESSION_COOKIE_NAME:TRUSTLENS_SESSION}
+      timeout-minutes: ${SESSION_TIMEOUT_MINUTES:60}
+      cookie-secure: ${SESSION_COOKIE_SECURE:false}
+      cookie-same-site: ${SESSION_COOKIE_SAME_SITE:Lax}
+    rate-limit:
+      max-login-attempts: 5
+      lockout-minutes: 15
+    token:
+      email-verification-validity-hours: 24
+      password-reset-validity-minutes: 30
+  storage:
+    type: ${STORAGE_TYPE:local}
+    local:
+      root-dir: ${STORAGE_LOCAL_ROOT:./data/storage}
+    s3:
+      endpoint: ${STORAGE_S3_ENDPOINT:http://localhost:9000}
+      region: ${STORAGE_S3_REGION:us-east-1}
+      bucket: ${STORAGE_S3_BUCKET:trustlens-assets}
+      access-key: ${STORAGE_S3_ACCESS_KEY:minioadmin}
+      secret-key: ${STORAGE_S3_SECRET_KEY:minioadmin}
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+    from: ${MAIL_FROM:no-reply@trustlens.com}
+  admin:
+    provision-email: ${ADMIN_PROVISION_EMAIL:}
+    provision-password: ${ADMIN_PROVISION_PASSWORD:}
+  integrations:
+    ai-engine:
+      enabled: ${AI_ENGINE_ENABLED:true}
+      url: ${AI_ENGINE_URL:http://127.0.0.1:8001}
+      api-key: ${AI_ENGINE_API_KEY:}
+      connect-timeout-ms: 5000
+      read-timeout-ms: 60000
+    research-engine:
+      enabled: ${RESEARCH_ENGINE_ENABLED:true}
+      url: ${RESEARCH_ENGINE_URL:http://127.0.0.1:8002}
+      api-key: ${RESEARCH_ENGINE_API_KEY:}
+      connect-timeout-ms: 5000
+      read-timeout-ms: 30000
+    digilocker:
+      enabled: ${ISSUER_DIGILOCKER_ENABLED:false}
+      client-id: ${ISSUER_DIGILOCKER_CLIENT_ID:}
+      client-secret: ${ISSUER_DIGILOCKER_CLIENT_SECRET:}

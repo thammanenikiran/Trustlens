@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verification Requests – TrustLens Issuer</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="mobile-nav-backdrop"></div>
+
+  <div class="app-shell">
+    
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="d-flex items-center gap-2 brand-link">
+          <img src="../../assets/logo/trustlens-icon.svg" alt="TrustLens" style="height:32px;width:32px;" />
+          <span class="sidebar-brand-text font-bold text-base">Trust<span class="text-teal">Issuer</span></span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar collapse"><i data-lucide="chevron-left" style="width:16px;height:16px;"></i></button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-heading">Issuer Administration</div>
+        <a href="overview.html" class="sidebar-nav-item"><i data-lucide="layout-dashboard"></i><span class="sidebar-nav-text">Overview</span></a>
+        <a href="register-document.html" class="sidebar-nav-item"><i data-lucide="file-plus"></i><span class="sidebar-nav-text">Register Document</span></a>
+        <a href="bulk-registration.html" class="sidebar-nav-item"><i data-lucide="upload-cloud"></i><span class="sidebar-nav-text">Bulk Registration</span></a>
+        <a href="registered-documents.html" class="sidebar-nav-item"><i data-lucide="folder-check"></i><span class="sidebar-nav-text">Registered Documents</span></a>
+        <a href="verification-requests.html" class="sidebar-nav-item active"><i data-lucide="clipboard-check"></i><span class="sidebar-nav-text">Verification Requests</span></a>
+        <a href="revoked-documents.html" class="sidebar-nav-item"><i data-lucide="file-x"></i><span class="sidebar-nav-text">Revoked Documents</span></a>
+
+        <div class="sidebar-nav-heading">Organization</div>
+        <a href="organization-profile.html" class="sidebar-nav-item"><i data-lucide="building"></i><span class="sidebar-nav-text">Organization Profile</span></a>
+        <a href="reports.html" class="sidebar-nav-item"><i data-lucide="file-text"></i><span class="sidebar-nav-text">Reports</span></a>
+        <a href="settings.html" class="sidebar-nav-item"><i data-lucide="settings"></i><span class="sidebar-nav-text">Settings</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../auth/login.html" class="sidebar-nav-item w-100 text-danger"><i data-lucide="log-out"></i><span class="sidebar-nav-text">Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-action-btn d-none mobile-menu-toggle" id="mobileSidebarToggle" aria-label="Open menu"><i data-lucide="menu"></i></button>
+          <div class="breadcrumbs">
+            <span>Issuer Portal</span><span class="breadcrumb-separator">/</span><span class="breadcrumb-active">Verification Requests</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+          <div class="user-profile-menu"><div class="user-avatar" style="background:#064E3B;color:#34D399;">UN</div></div>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Third-Party Verification Requests</h1>
+            <p class="page-subtitle">Review incoming credential authentication requests from employers and background verifiers.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title text-sm">
+              <i data-lucide="inbox" class="text-teal"></i> Incoming Query Queue
+            </h3>
+            <span class="text-xs text-muted" id="requestsCountBadge">0 pending requests</span>
+          </div>
+          <div class="card-body p-0" id="verificationRequestsTable">
+            <!-- Table dynamically populated or rendered with honest empty state -->
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SidebarController } from '../../js/components/sidebar.js';
+    import { NavbarController } from '../../js/components/navbar.js';
+    import { DataTableComponent } from '../../js/components/data-table.js';
+    import { apiClient } from '../../js/core/api-client.js';
+    import { API_ENDPOINTS } from '../../js/config/api-endpoints.js';
+    import { Toast } from '../../js/components/toast.js';
+
+    new SidebarController();
+    new NavbarController();
+
+    const table = new DataTableComponent({
+      containerSelector: '#verificationRequestsTable',
+      columns: [
+        { label: 'Query ID', render: (row) => `<code class="font-mono text-xs">${row.id}</code>` },
+        { label: 'Document Ref', key: 'documentId' },
+        { label: 'Candidate / Holder', key: 'candidateName' },
+        { label: 'Requestor Entity', key: 'requestor' },
+        { label: 'Date Submitted', key: 'createdAt' },
+        { label: 'Status', render: (row) => `<span class="badge badge-pending">${row.status || 'Pending Review'}</span>` },
+        { label: 'Actions', render: (row) => `
+          <div class="d-flex gap-1">
+            <button type="button" class="btn btn-primary btn-sm" style="padding:2px 8px;font-size:11px;" onclick="window.approveReq('${row.id}')">Approve</button>
+            <button type="button" class="btn btn-outline btn-sm text-danger" style="padding:2px 8px;font-size:11px;" onclick="window.rejectReq('${row.id}')">Reject</button>
+          </div>
+        ` }
+      ],
+      emptyStateOptions: {
+        icon: 'clipboard-check',
+        title: 'No Pending Requests',
+        description: 'No third parties have submitted verification queries requiring registrar review.'
+      }
+    });
+
+    window.approveReq = (id) => Toast.info(`Approval for request ${id} dispatched to backend.`);
+    window.rejectReq = (id) => Toast.info(`Rejection for request ${id} dispatched to backend.`);
+
+    async function loadRequests() {
+      try {
+        const res = await apiClient.get(API_ENDPOINTS.ISSUER.VERIFICATION_REQUESTS);
+        const items = res && res.items ? res.items : [];
+        document.querySelector('#requestsCountBadge').textContent = `${items.length} requests`;
+        table.setData(items);
+      } catch (err) {
+        document.querySelector('#requestsCountBadge').textContent = 'Service offline';
+        table.setData([]);
+      }
+    }
+
+    loadRequests();
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

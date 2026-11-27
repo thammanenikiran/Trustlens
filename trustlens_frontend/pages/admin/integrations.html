@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>External Integrations – TrustLens Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="mobile-nav-backdrop"></div>
+
+  <div class="app-shell">
+    
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="d-flex items-center gap-2 brand-link">
+          <img src="../../assets/logo/trustlens-icon.svg" alt="TrustLens" style="height:32px;width:32px;" />
+          <span class="sidebar-brand-text font-bold text-base">Trust<span class="text-danger">Admin</span></span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar collapse"><i data-lucide="chevron-left" style="width:16px;height:16px;"></i></button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-heading">Platform Administration</div>
+        <a href="overview.html" class="sidebar-nav-item"><i data-lucide="activity"></i><span class="sidebar-nav-text">Overview</span></a>
+        <a href="users.html" class="sidebar-nav-item"><i data-lucide="users"></i><span class="sidebar-nav-text">User Management</span></a>
+        <a href="issuers.html" class="sidebar-nav-item"><i data-lucide="award"></i><span class="sidebar-nav-text">Issuer Approvals</span></a>
+        <a href="audit-logs.html" class="sidebar-nav-item"><i data-lucide="file-check"></i><span class="sidebar-nav-text">Audit Logs</span></a>
+
+        <div class="sidebar-nav-heading">Services &amp; Infrastructure</div>
+        <a href="ai-models.html" class="sidebar-nav-item"><i data-lucide="cpu"></i><span class="sidebar-nav-text">AI Model Status</span></a>
+        <a href="integrations.html" class="sidebar-nav-item active"><i data-lucide="network"></i><span class="sidebar-nav-text">Integrations</span></a>
+        <a href="system-health.html" class="sidebar-nav-item"><i data-lucide="heart-pulse"></i><span class="sidebar-nav-text">System Health</span></a>
+        <a href="settings.html" class="sidebar-nav-item"><i data-lucide="sliders"></i><span class="sidebar-nav-text">Configuration</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../auth/login.html" class="sidebar-nav-item w-100 text-danger"><i data-lucide="log-out"></i><span class="sidebar-nav-text">Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-action-btn d-none mobile-menu-toggle" id="mobileSidebarToggle" aria-label="Open menu"><i data-lucide="menu"></i></button>
+          <div class="breadcrumbs">
+            <span>Administration</span><span class="breadcrumb-separator">/</span><span class="breadcrumb-active">External Integrations</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="badge badge-mismatch">System Administrator</span>
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+          <div class="user-profile-menu"><div class="user-avatar" style="background:#7F1D1D;color:#FECACA;">AD</div></div>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Institutional Depository &amp; Search Connectors</h1>
+            <p class="page-subtitle">Configure third-party connectors (DigiLocker, NAD, Web search providers) and API secrets.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="max-width:960px;">
+          
+          <!-- DigiLocker Connector -->
+          <div class="card p-5">
+            <div class="d-flex items-center justify-between mb-3">
+              <h3 class="font-bold text-base m-0">DigiLocker India API</h3>
+              <span class="badge badge-unverified">Not Connected</span>
+            </div>
+            <p class="text-xs text-secondary mb-4 leading-relaxed">
+              Connect to DigiLocker National Gateway for automated student transcript cross-validation.
+            </p>
+            <div class="form-group mb-3">
+              <label class="form-label text-xs">Partner Client ID</label>
+              <input type="text" class="form-control form-control-sm" placeholder="Enter DigiLocker Partner ID" />
+            </div>
+            <button type="button" class="btn btn-primary btn-sm w-100" onclick="window.saveConnector('DigiLocker')">
+              Save &amp; Authorize Gateway
+            </button>
+          </div>
+
+          <!-- National Academic Depository (NAD) -->
+          <div class="card p-5">
+            <div class="d-flex items-center justify-between mb-3">
+              <h3 class="font-bold text-base m-0">National Academic Depository (NAD)</h3>
+              <span class="badge badge-unverified">Authorization Required</span>
+            </div>
+            <p class="text-xs text-secondary mb-4 leading-relaxed">
+              Direct institutional API integration with CBSE, UGC, and board depositories.
+            </p>
+            <div class="form-group mb-3">
+              <label class="form-label text-xs">API Key Token</label>
+              <input type="password" class="form-control form-control-sm" placeholder="••••••••••••••••" />
+            </div>
+            <button type="button" class="btn btn-primary btn-sm w-100" onclick="window.saveConnector('NAD')">
+              Save &amp; Authorize Gateway
+            </button>
+          </div>
+
+          <!-- Web Search Provider Index -->
+          <div class="card p-5">
+            <div class="d-flex items-center justify-between mb-3">
+              <h3 class="font-bold text-base m-0">Reverse Search Engine Provider</h3>
+              <span class="badge badge-unverified">Not Configured</span>
+            </div>
+            <p class="text-xs text-secondary mb-4 leading-relaxed">
+              Perceptual image search API keys for Internet Source Discovery.
+            </p>
+            <div class="form-group mb-3">
+              <label class="form-label text-xs">Search Provider Endpoint</label>
+              <input type="url" class="form-control form-control-sm" placeholder="https://api.searchprovider.com/v1" />
+            </div>
+            <button type="button" class="btn btn-primary btn-sm w-100" onclick="window.saveConnector('SearchProvider')">
+              Save Provider Endpoint
+            </button>
+          </div>
+
+          <!-- C2PA Certificate Store -->
+          <div class="card p-5">
+            <div class="d-flex items-center justify-between mb-3">
+              <h3 class="font-bold text-base m-0">C2PA Trust Root Store</h3>
+              <span class="badge badge-verified">Internal Root Active</span>
+            </div>
+            <p class="text-xs text-secondary mb-4 leading-relaxed">
+              Maintains authorized X.509 certificate authorities for verifying content credentials.
+            </p>
+            <button type="button" class="btn btn-outline btn-sm w-100" onclick="window.saveConnector('C2PA')">
+              Update Root Certificate Bundle
+            </button>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SidebarController } from '../../js/components/sidebar.js';
+    import { NavbarController } from '../../js/components/navbar.js';
+    import { Toast } from '../../js/components/toast.js';
+
+    new SidebarController();
+    new NavbarController();
+
+    window.saveConnector = (name) => {
+      Toast.info(`${name} connector settings saved. Backend verification required.`);
+    };
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

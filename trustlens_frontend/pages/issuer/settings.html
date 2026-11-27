@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Issuer Settings – TrustLens</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="mobile-nav-backdrop"></div>
+
+  <div class="app-shell">
+    
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="d-flex items-center gap-2 brand-link">
+          <img src="../../assets/logo/trustlens-icon.svg" alt="TrustLens" style="height:32px;width:32px;" />
+          <span class="sidebar-brand-text font-bold text-base">Trust<span class="text-teal">Issuer</span></span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar collapse"><i data-lucide="chevron-left" style="width:16px;height:16px;"></i></button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-heading">Issuer Administration</div>
+        <a href="overview.html" class="sidebar-nav-item"><i data-lucide="layout-dashboard"></i><span class="sidebar-nav-text">Overview</span></a>
+        <a href="register-document.html" class="sidebar-nav-item"><i data-lucide="file-plus"></i><span class="sidebar-nav-text">Register Document</span></a>
+        <a href="bulk-registration.html" class="sidebar-nav-item"><i data-lucide="upload-cloud"></i><span class="sidebar-nav-text">Bulk Registration</span></a>
+        <a href="registered-documents.html" class="sidebar-nav-item"><i data-lucide="folder-check"></i><span class="sidebar-nav-text">Registered Documents</span></a>
+        <a href="verification-requests.html" class="sidebar-nav-item"><i data-lucide="clipboard-check"></i><span class="sidebar-nav-text">Verification Requests</span></a>
+        <a href="revoked-documents.html" class="sidebar-nav-item"><i data-lucide="file-x"></i><span class="sidebar-nav-text">Revoked Documents</span></a>
+
+        <div class="sidebar-nav-heading">Organization</div>
+        <a href="organization-profile.html" class="sidebar-nav-item"><i data-lucide="building"></i><span class="sidebar-nav-text">Organization Profile</span></a>
+        <a href="reports.html" class="sidebar-nav-item"><i data-lucide="file-text"></i><span class="sidebar-nav-text">Reports</span></a>
+        <a href="settings.html" class="sidebar-nav-item active"><i data-lucide="settings"></i><span class="sidebar-nav-text">Settings</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../auth/login.html" class="sidebar-nav-item w-100 text-danger"><i data-lucide="log-out"></i><span class="sidebar-nav-text">Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-action-btn d-none mobile-menu-toggle" id="mobileSidebarToggle" aria-label="Open menu"><i data-lucide="menu"></i></button>
+          <div class="breadcrumbs"><span>Issuer Portal</span><span class="breadcrumb-separator">/</span><span class="breadcrumb-active">Settings</span></div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+          <div class="user-profile-menu"><div class="user-avatar" style="background:#064E3B;color:#34D399;">UN</div></div>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Issuer Integration Settings</h1>
+            <p class="page-subtitle">Webhook endpoints, API authentication keys, and registrar delegation permissions.</p>
+          </div>
+        </div>
+
+        <div class="row g-6" style="max-width:960px;">
+          <div class="col-md-6">
+            <div class="card p-6">
+              <h3 class="font-bold text-base mb-3 d-flex items-center gap-2">
+                <i data-lucide="key" class="text-teal"></i> Institutional API Credentials
+              </h3>
+              <p class="text-xs text-secondary mb-3">
+                Connect your Student Information System (SIS) or Enterprise ERP directly to the TrustLens Spring Boot REST API.
+              </p>
+              <div class="form-group">
+                <label class="form-label text-xs">Issuer API Client ID</label>
+                <input type="text" class="form-control form-control-sm font-mono" value="iss_live_894f2b1a8829" readonly />
+              </div>
+              <button type="button" class="btn btn-outline btn-sm">Regenerate Secret Key</button>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card p-6">
+              <h3 class="font-bold text-base mb-3 d-flex items-center gap-2">
+                <i data-lucide="webhook" class="text-teal"></i> Inbound Webhooks
+              </h3>
+              <p class="text-xs text-secondary mb-3">
+                Receive instant webhook events whenever a document registered by your institution is queried or verified.
+              </p>
+              <div class="form-group">
+                <label class="form-label text-xs">Webhook Notification URL</label>
+                <input type="url" class="form-control form-control-sm" placeholder="https://sis.university.edu/api/trustlens-webhook" />
+              </div>
+              <button type="button" class="btn btn-primary btn-sm">Save Webhook URL</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SidebarController } from '../../js/components/sidebar.js';
+    import { NavbarController } from '../../js/components/navbar.js';
+
+    new SidebarController();
+    new NavbarController();
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

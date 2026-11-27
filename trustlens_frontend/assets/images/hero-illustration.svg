@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none" width="100%" height="100%" aria-label="TrustLens Provenance Illustration">
+  <defs>
+    <linearGradient id="bgGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1729" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#142C49" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="cyberTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0B1729" flood-opacity="0.35"/>
+    </filter>
+    <pattern id="gridPattern" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#2DD4BF" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Base Container -->
+  <rect x="10" y="10" width="620" height="420" rx="16" fill="url(#bgGlow)" stroke="#1E3A5F" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="10" y="10" width="620" height="420" rx="16" fill="url(#gridPattern)"/>
+
+  <!-- Connecting Provenance Graph Nodes and Edges -->
+  <!-- Edge 1 -->
+  <path d="M120 180 C 180 140, 220 140, 280 180" stroke="#0D9488" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+  <!-- Edge 2 -->
+  <path d="M280 180 C 340 220, 380 220, 440 180" stroke="#0D9488" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+  <!-- Edge 3 -->
+  <path d="M280 180 L 280 300" stroke="#2DD4BF" stroke-width="2" stroke-opacity="0.6" fill="none"/>
+  <!-- Edge 4 -->
+  <path d="M440 180 L 520 270" stroke="#2DD4BF" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+
+  <!-- Provenance Node 1: Origin / Inception -->
+  <g transform="translate(70, 140)">
+    <rect width="100" height="80" rx="10" fill="#0B1729" stroke="#1E3A5F" stroke-width="1.5"/>
+    <circle cx="28" cy="28" r="14" fill="#142C49"/>
+    <path d="M22 28L26 32L34 24" stroke="#2DD4BF" stroke-width="2" fill="none"/>
+    <text x="48" y="26" font-family="system-ui" font-size="10" font-weight="700" fill="#E2E8F0">SOURCE</text>
+    <text x="48" y="38" font-family="system-ui" font-size="9" fill="#94A3B8">Inception</text>
+    <rect x="14" y="52" width="72" height="16" rx="4" fill="#142C49"/>
+    <text x="20" y="64" font-family="monospace" font-size="8" fill="#2DD4BF">SHA-256...</text>
+  </g>
+
+  <!-- Provenance Node 2: Central Analysis & Evidence Verification Shield -->
+  <g transform="translate(230, 110)">
+    <rect width="130" height="130" rx="14" fill="#142C49" stroke="#0D9488" stroke-width="2" filter="url(#cardShadow)"/>
+    <path d="M65 24L38 36V62C38 78 50 92 65 96C80 92 92 78 92 62V36L65 24Z" 
+          fill="#0B1729" stroke="url(#cyberTeal)" stroke-width="2"/>
+    <circle cx="65" cy="58" r="15" fill="#142C49" stroke="#2DD4BF" stroke-width="1.5"/>
+    <path d="M59 58L63 62L71 54" stroke="#2DD4BF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="65" y="112" font-family="system-ui" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF">EVIDENCE CORE</text>
+    <text x="65" y="123" font-family="system-ui" font-size="8.5" text-anchor="middle" fill="#2DD4BF">C2PA &amp; Multimodal</text>
+  </g>
+
+  <!-- Provenance Node 3: Attestation & Verification Record -->
+  <g transform="translate(420, 140)">
+    <rect width="120" height="85" rx="10" fill="#0B1729" stroke="#1E3A5F" stroke-width="1.5"/>
+    <rect x="14" y="16" width="30" height="36" rx="4" fill="#142C49" stroke="#2DD4BF" stroke-width="1"/>
+    <line x1="20" y1="26" x2="38" y2="26" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="20" y1="32" x2="34" y2="32" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="20" y1="38" x2="30" y2="38" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="52" y="28" font-family="system-ui" font-size="10" font-weight="700" fill="#E2E8F0">AUDIT RECORD</text>
+    <text x="52" y="40" font-family="system-ui" font-size="8.5" fill="#059669">Cryptographic</text>
+    <rect x="14" y="60" width="92" height="15" rx="3" fill="#064E3B" fill-opacity="0.4"/>
+    <text x="20" y="71" font-family="system-ui" font-size="8" font-weight="600" fill="#34D399">Integrity Verified</text>
+  </g>
+
+  <!-- Bottom Node: Immutable Registry Ledger -->
+  <g transform="translate(180, 290)">
+    <rect width="230" height="85" rx="10" fill="#0B1729" stroke="#1E3A5F" stroke-width="1.5"/>
+    <path d="M25 24H205 M25 44H205 M25 64H205" stroke="#1E3A5F" stroke-width="1"/>
+    <circle cx="38" cy="24" r="4" fill="#0D9488"/>
+    <circle cx="38" cy="44" r="4" fill="#2DD4BF"/>
+    <circle cx="38" cy="64" r="4" fill="#059669"/>
+    <text x="52" y="27" font-family="monospace" font-size="9" fill="#94A3B8">Origin: Registered (TrustLens)</text>
+    <text x="52" y="47" font-family="monospace" font-size="9" fill="#94A3B8">Transform: Forensic Hash Valid</text>
+    <text x="52" y="67" font-family="monospace" font-size="9" fill="#34D399">Attestation: C2PA Claim Signed</text>
+  </g>
+
+  <!-- Floating Forensic Badge -->
+  <g transform="translate(470, 275)">
+    <rect width="130" height="60" rx="8" fill="#142C49" stroke="#0D9488" stroke-width="1.2"/>
+    <text x="14" y="24" font-family="system-ui" font-size="9" font-weight="700" fill="#94A3B8">RESEARCH CORE</text>
+    <text x="14" y="44" font-family="system-ui" font-size="11" font-weight="700" fill="#2DD4BF">Provenance Not</text>
+    <text x="14" y="55" font-family="system-ui" font-size="11" font-weight="700" fill="#FFFFFF">Detection</text>
+  </g>
+</svg>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Model Status – TrustLens Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="mobile-nav-backdrop"></div>
+
+  <div class="app-shell">
+    
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="d-flex items-center gap-2 brand-link">
+          <img src="../../assets/logo/trustlens-icon.svg" alt="TrustLens" style="height:32px;width:32px;" />
+          <span class="sidebar-brand-text font-bold text-base">Trust<span class="text-danger">Admin</span></span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar collapse"><i data-lucide="chevron-left" style="width:16px;height:16px;"></i></button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-heading">Platform Administration</div>
+        <a href="overview.html" class="sidebar-nav-item"><i data-lucide="activity"></i><span class="sidebar-nav-text">Overview</span></a>
+        <a href="users.html" class="sidebar-nav-item"><i data-lucide="users"></i><span class="sidebar-nav-text">User Management</span></a>
+        <a href="issuers.html" class="sidebar-nav-item"><i data-lucide="award"></i><span class="sidebar-nav-text">Issuer Approvals</span></a>
+        <a href="audit-logs.html" class="sidebar-nav-item"><i data-lucide="file-check"></i><span class="sidebar-nav-text">Audit Logs</span></a>
+
+        <div class="sidebar-nav-heading">Services &amp; Infrastructure</div>
+        <a href="ai-models.html" class="sidebar-nav-item active"><i data-lucide="cpu"></i><span class="sidebar-nav-text">AI Model Status</span></a>
+        <a href="integrations.html" class="sidebar-nav-item"><i data-lucide="network"></i><span class="sidebar-nav-text">Integrations</span></a>
+        <a href="system-health.html" class="sidebar-nav-item"><i data-lucide="heart-pulse"></i><span class="sidebar-nav-text">System Health</span></a>
+        <a href="settings.html" class="sidebar-nav-item"><i data-lucide="sliders"></i><span class="sidebar-nav-text">Configuration</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../auth/login.html" class="sidebar-nav-item w-100 text-danger"><i data-lucide="log-out"></i><span class="sidebar-nav-text">Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-action-btn d-none mobile-menu-toggle" id="mobileSidebarToggle" aria-label="Open menu"><i data-lucide="menu"></i></button>
+          <div class="breadcrumbs">
+            <span>Administration</span><span class="breadcrumb-separator">/</span><span class="breadcrumb-active">AI Model Services</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="badge badge-mismatch">System Administrator</span>
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+          <div class="user-profile-menu"><div class="user-avatar" style="background:#7F1D1D;color:#FECACA;">AD</div></div>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Python FastAPI Forensic Model Monitor</h1>
+            <p class="page-subtitle">Real-time health, inference latency, and operational status of multimodal AI models.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title text-sm">
+              <i data-lucide="cpu" class="text-teal"></i> Active Model Registry
+            </h3>
+            <span class="text-xs text-muted" id="modelStatusBadge">Monitoring service status</span>
+          </div>
+          <div class="card-body p-0" id="aiModelsTableContainer">
+            <!-- Table dynamically populated or rendered with honest empty state -->
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SidebarController } from '../../js/components/sidebar.js';
+    import { NavbarController } from '../../js/components/navbar.js';
+    import { DataTableComponent } from '../../js/components/data-table.js';
+    import { apiClient } from '../../js/core/api-client.js';
+    import { API_ENDPOINTS } from '../../js/config/api-endpoints.js';
+
+    new SidebarController();
+    new NavbarController();
+
+    const table = new DataTableComponent({
+      containerSelector: '#aiModelsTableContainer',
+      columns: [
+        { label: 'Model Identifier', render: (row) => `<strong>${row.name}</strong><div class="text-xs text-muted font-mono">${row.id}</div>` },
+        { label: 'Pipeline Type', key: 'pipeline' },
+        { label: 'Model Engine', key: 'engine' },
+        { label: 'Avg Latency', render: (row) => row.latencyMs ? `${row.latencyMs} ms` : '—' },
+        { label: 'Status', render: (row) => `<span class="badge badge-${row.status === 'ONLINE' ? 'verified' : 'mismatch'}">${row.status || 'Offline'}</span>` }
+      ],
+      emptyStateOptions: {
+        icon: 'cpu',
+        title: 'Python FastAPI AI Service Disconnected',
+        description: 'Unable to query AI model status. Ensure the forensic microservice is running.'
+      }
+    });
+
+    async function loadModels() {
+      try {
+        const res = await apiClient.get(API_ENDPOINTS.ADMIN.AI_MODELS);
+        const items = res && res.items ? res.items : [];
+        document.querySelector('#modelStatusBadge').textContent = `${items.length} models tracked`;
+        table.setData(items);
+      } catch (err) {
+        document.querySelector('#modelStatusBadge').textContent = 'AI Service Offline';
+        table.setData([]);
+      }
+    }
+
+    loadModels();
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Investigation – TrustLens</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="mobile-nav-backdrop"></div>
+
+  <div class="app-shell">
+    
+    <!-- Collapsible Sidebar -->
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="d-flex items-center gap-2 brand-link">
+          <img src="../../assets/logo/trustlens-icon.svg" alt="TrustLens" style="height:32px;width:32px;" />
+          <span class="sidebar-brand-text font-bold text-base">Trust<span class="text-teal">Lens</span></span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar collapse">
+          <i data-lucide="chevron-left" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-heading">Investigation Workspaces</div>
+        <a href="overview.html" class="sidebar-nav-item">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="sidebar-nav-text">Overview</span>
+        </a>
+        <a href="investigation.html" class="sidebar-nav-item active">
+          <i data-lucide="scan"></i>
+          <span class="sidebar-nav-text">New Investigation</span>
+        </a>
+        <a href="image-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="image"></i>
+          <span class="sidebar-nav-text">Image Analysis</span>
+        </a>
+        <a href="video-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="film"></i>
+          <span class="sidebar-nav-text">Video Analysis</span>
+        </a>
+        <a href="document-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="file-check-2"></i>
+          <span class="sidebar-nav-text">Document Analysis</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Evidence &amp; Provenance</div>
+        <a href="source-discovery.html" class="sidebar-nav-item">
+          <i data-lucide="globe"></i>
+          <span class="sidebar-nav-text">Source Discovery</span>
+        </a>
+        <a href="reference-comparison.html" class="sidebar-nav-item">
+          <i data-lucide="split"></i>
+          <span class="sidebar-nav-text">Reference Comparison</span>
+        </a>
+        <a href="provenance.html" class="sidebar-nav-item">
+          <i data-lucide="git-branch"></i>
+          <span class="sidebar-nav-text">Provenance Explorer</span>
+        </a>
+        <a href="registry.html" class="sidebar-nav-item">
+          <i data-lucide="database"></i>
+          <span class="sidebar-nav-text">Trusted Registry</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Audits &amp; Intelligence</div>
+        <a href="history.html" class="sidebar-nav-item">
+          <i data-lucide="history"></i>
+          <span class="sidebar-nav-text">Investigation History</span>
+        </a>
+        <a href="reports.html" class="sidebar-nav-item">
+          <i data-lucide="file-text"></i>
+          <span class="sidebar-nav-text">Reports</span>
+        </a>
+        <a href="assistant.html" class="sidebar-nav-item">
+          <i data-lucide="bot"></i>
+          <span class="sidebar-nav-text">AI Assistant</span>
+        </a>
+        <a href="notifications.html" class="sidebar-nav-item">
+          <i data-lucide="bell"></i>
+          <span class="sidebar-nav-text">Notifications</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Account</div>
+        <a href="settings.html" class="sidebar-nav-item">
+          <i data-lucide="settings"></i>
+          <span class="sidebar-nav-text">Settings</span>
+        </a>
+        <a href="help.html" class="sidebar-nav-item">
+          <i data-lucide="help-circle"></i>
+          <span class="sidebar-nav-text">Help &amp; Support</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../auth/login.html" class="sidebar-nav-item w-100 text-danger">
+          <i data-lucide="log-out"></i>
+          <span class="sidebar-nav-text">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-action-btn d-none mobile-menu-toggle" id="mobileSidebarToggle" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumbs">
+            <span>Workspace</span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-active">New Content Investigation</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="user-profile-menu">
+            <div class="user-avatar">TL</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Unified Content Investigation</h1>
+            <p class="page-subtitle">Initiate multimodal analysis, cryptographic hashing, and source verification.</p>
+          </div>
+        </div>
+
+        <form id="newInvestigationForm" novalidate>
+          <div class="row g-6">
+            
+            <!-- Left Column: File Ingestion & Category -->
+            <div class="col-lg-7">
+              <div class="card p-6 mb-6">
+                <h3 class="font-bold text-base mb-4 d-flex items-center gap-2">
+                  <i data-lucide="upload" class="text-teal"></i> 1. Select Content Category &amp; Upload
+                </h3>
+
+                <!-- Category Switcher Tabs -->
+                <div class="d-flex gap-2 mb-4 p-1" style="background:var(--color-surface-subtle);border-radius:var(--radius-md);">
+                  <button type="button" class="btn btn-sm flex-grow-1 category-tab-btn active" data-category="image">
+                    <i data-lucide="image"></i> Image
+                  </button>
+                  <button type="button" class="btn btn-sm flex-grow-1 category-tab-btn" data-category="video">
+                    <i data-lucide="film"></i> Video
+                  </button>
+                  <button type="button" class="btn btn-sm flex-grow-1 category-tab-btn" data-category="document">
+                    <i data-lucide="file-text"></i> Document
+                  </button>
+                </div>
+
+                <!-- File Upload Component Target -->
+                <div id="investigationUploader"></div>
+
+                <!-- Investigation Metadata -->
+                <div class="mt-6 pt-4 border-top" style="border-color:var(--color-border) !important;">
+                  <div class="form-group">
+                    <label class="form-label" for="investigationTitle">Investigation Title (Optional)</label>
+                    <input type="text" id="investigationTitle" class="form-control" placeholder="e.g. Audit of Press Conference Image, Degree Certificate Check" />
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="sourceUrl">Observed Source URL (Optional)</label>
+                    <input type="url" id="sourceUrl" class="form-control" placeholder="https://example.com/suspicious-post" />
+                    <div class="form-text">If observed on a public social network or news outlet.</div>
+                  </div>
+
+                  <div class="form-group mb-0">
+                    <label class="form-label" for="contextClaim">Context or Claim Under Review (Optional)</label>
+                    <textarea id="contextClaim" rows="2" class="form-control" placeholder="Describe the stated claim (e.g., 'Claimed to show explosion in city center on Nov 24')."></textarea>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Optional Reference Comparison File -->
+              <div class="card p-6">
+                <div class="d-flex items-center justify-between mb-3">
+                  <h3 class="font-bold text-base d-flex items-center gap-2 m-0">
+                    <i data-lucide="split" class="text-teal"></i> Reference File Comparison (Optional)
+                  </h3>
+                  <label class="form-check m-0">
+                    <input type="checkbox" id="enableReferenceCheck" class="form-check-input" />
+                    <span class="form-check-label text-xs font-semibold">Attach Reference</span>
+                  </label>
+                </div>
+                <p class="text-xs text-secondary mb-3">
+                  If you already hold a confirmed original or candidate reference file, upload it here for immediate side-by-side pixel and structural comparison.
+                </p>
+                <div id="referenceUploadSection" class="d-none">
+                  <div id="referenceUploader"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Analysis Options & Consent -->
+            <div class="col-lg-5">
+              <div class="card p-6 mb-6">
+                <h3 class="font-bold text-base mb-4 d-flex items-center gap-2">
+                  <i data-lucide="sliders" class="text-teal"></i> 2. Analysis Modules
+                </h3>
+
+                <div class="d-flex flex-column gap-3 mb-4">
+                  <label class="form-check">
+                    <input type="checkbox" id="optMetadata" class="form-check-input" checked />
+                    <span class="form-check-label">
+                      <strong>Metadata &amp; EXIF Extraction</strong>
+                      <small class="d-block text-muted">Parse camera tags, creation timestamps, GPS, software versions.</small>
+                    </span>
+                  </label>
+
+                  <label class="form-check">
+                    <input type="checkbox" id="optForensic" class="form-check-input" checked />
+                    <span class="form-check-label">
+                      <strong>AI Forensic &amp; Manipulation Analysis</strong>
+                      <small class="d-block text-muted">Error Level Analysis, synthetic noise patterns, copy-move detection.</small>
+                    </span>
+                  </label>
+
+                  <label class="form-check">
+                    <input type="checkbox" id="optSourceDiscovery" class="form-check-input" />
+                    <span class="form-check-label">
+                      <strong>Internet Source Discovery</strong>
+                      <small class="d-block text-muted">Search external web indices for earliest occurrences.</small>
+                    </span>
+                  </label>
+
+                  <label class="form-check">
+                    <input type="checkbox" id="optC2PA" class="form-check-input" checked />
+                    <span class="form-check-label">
+                      <strong>C2PA Content Credentials</strong>
+                      <small class="d-block text-muted">Extract and validate embedded cryptographic provenance assertions.</small>
+                    </span>
+                  </label>
+
+                  <label class="form-check">
+                    <input type="checkbox" id="optHash" class="form-check-input" checked />
+                    <span class="form-check-label">
+                      <strong>Cryptographic Ledger Hashing</strong>
+                      <small class="d-block text-muted">Generate SHA-256 fingerprint and verify against trusted registry.</small>
+                    </span>
+                  </label>
+                </div>
+
+                <!-- External Search Consent Notice (Section 10) -->
+                <div class="consent-notice-box" id="sourceDiscoveryConsentBox" style="display:none;">
+                  <div class="d-flex items-start gap-2">
+                    <input type="checkbox" id="sourceDiscoveryConsentCheck" class="form-check-input" />
+                    <label for="sourceDiscoveryConsentCheck" class="form-check-label text-xs">
+                      <strong>Privacy Consent:</strong> I understand that enabling Internet Source Discovery will dispatch perceptual fingerprints of this asset to external search engine index providers. Do not enable for confidential files.
+                    </label>
+                  </div>
+                  <div class="form-error" id="sourceConsentError" style="margin-top:6px;">You must consent to external discovery to use this option.</div>
+                </div>
+
+                <!-- Progress / Action Area -->
+                <div class="mt-6 pt-4 border-top" style="border-color:var(--color-border) !important;">
+                  <button type="submit" class="btn btn-primary btn-lg w-100 mb-3" id="btnStartInvestigation">
+                    <i data-lucide="play"></i> Start Investigation
+                  </button>
+
+                  <button type="button" class="btn btn-outline w-100" id="btnCancelInvestigation" disabled>
+                    <i data-lucide="x"></i> Cancel
+                  </button>
+                </div>
+              </div>
+
+              <!-- Output Status Dossier -->
+              <div class="card p-5" id="investigationStatusDossier">
+                <h4 class="font-bold text-sm mb-2 d-flex items-center gap-2">
+                  <i data-lucide="terminal" class="text-teal"></i> Execution Pipeline
+                </h4>
+                <div class="text-xs text-muted" id="pipelineStatusText">
+                  Awaiting asset submission. All results will be retrieved strictly from the Spring Boot API without simulated outputs.
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SidebarController } from '../../js/components/sidebar.js';
+    import { NavbarController } from '../../js/components/navbar.js';
+    import { FileUploadComponent } from '../../js/components/file-upload.js';
+    import { InvestigationService } from '../../js/services/investigation-service.js';
+    import { Toast } from '../../js/components/toast.js';
+    import { renderIndeterminateLoader } from '../../js/components/loading-state.js';
+    import { renderServiceUnavailableState } from '../../js/components/empty-state.js';
+
+    new SidebarController();
+    new NavbarController();
+
+    let currentCategory = 'image';
+
+    const mainUploader = new FileUploadComponent({
+      containerSelector: '#investigationUploader',
+      category: 'image'
+    });
+
+    let refUploader = null;
+    const enableRefCheck = document.querySelector('#enableReferenceCheck');
+    const refSection = document.querySelector('#referenceUploadSection');
+
+    enableRefCheck.addEventListener('change', () => {
+      if (enableRefCheck.checked) {
+        refSection.classList.remove('d-none');
+        if (!refUploader) {
+          refUploader = new FileUploadComponent({
+            containerSelector: '#referenceUploader',
+            category: currentCategory
+          });
+        }
+      } else {
+        refSection.classList.add('d-none');
+        if (refUploader) refUploader.clearFile();
+      }
+    });
+
+    // Category Tabs Switching
+    const categoryTabs = document.querySelectorAll('.category-tab-btn');
+    categoryTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        categoryTabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.getAttribute('data-category');
+        mainUploader.setCategory(currentCategory);
+        if (refUploader) refUploader.setCategory(currentCategory);
+      });
+    });
+
+    // Consent box toggling on Internet Source Discovery
+    const optSourceDiscovery = document.querySelector('#optSourceDiscovery');
+    const consentBox = document.querySelector('#sourceDiscoveryConsentBox');
+    const consentCheck = document.querySelector('#sourceDiscoveryConsentCheck');
+    optSourceDiscovery.addEventListener('change', () => {
+      consentBox.style.display = optSourceDiscovery.checked ? 'block' : 'none';
+      if (!optSourceDiscovery.checked) consentCheck.checked = false;
+    });
+
+    // Form submission
+    const form = document.querySelector('#newInvestigationForm');
+    const startBtn = document.querySelector('#btnStartInvestigation');
+    const cancelBtn = document.querySelector('#btnCancelInvestigation');
+    const statusDossier = document.querySelector('#investigationStatusDossier');
+
+    let activeInvestigationId = null;
+    let stopPollingFn = null;
+
+    cancelBtn.addEventListener('click', async () => {
+      if (stopPollingFn) {
+        stopPollingFn();
+        stopPollingFn = null;
+      }
+      if (activeInvestigationId) {
+        try {
+          await InvestigationService.cancelInvestigation(activeInvestigationId);
+          Toast.warning('Investigation cancelled.');
+          statusDossier.innerHTML = `
+            <div class="alert alert-warning">
+              <strong>Investigation Cancelled:</strong>
+              <p class="text-xs font-mono mt-1 mb-0">Identifier: ${activeInvestigationId}</p>
+            </div>
+          `;
+        } catch (_) {}
+        activeInvestigationId = null;
+      }
+      startBtn.disabled = false;
+      cancelBtn.disabled = true;
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const file = mainUploader.getFile();
+      if (!file) {
+        Toast.error('Please upload content to begin investigation.');
+        return;
+      }
+
+      if (optSourceDiscovery.checked && !consentCheck.checked) {
+        document.querySelector('#sourceConsentError').style.display = 'block';
+        Toast.error('Consent required for external internet source discovery.');
+        return;
+      } else {
+        document.querySelector('#sourceConsentError').style.display = 'none';
+      }
+
+      const title = document.querySelector('#investigationTitle').value.trim();
+      const sourceUrl = document.querySelector('#sourceUrl').value.trim();
+      const contextClaim = document.querySelector('#contextClaim').value.trim();
+      const referenceFile = (enableRefCheck.checked && refUploader) ? refUploader.getFile() : null;
+
+      startBtn.disabled = true;
+      cancelBtn.disabled = false;
+
+      statusDossier.innerHTML = renderIndeterminateLoader('Stage 1/3: Securely uploading digital asset to backend storage...');
+
+      try {
+        const { asset, investigation } = await InvestigationService.startCompleteInvestigation({
+          file,
+          category: currentCategory,
+          title,
+          sourceUrl,
+          userClaimContext: contextClaim,
+          referenceFile,
+          onProgress: (stage, percent) => {
+            if (stage === 'uploading') {
+              statusDossier.innerHTML = renderIndeterminateLoader(`Stage 1/3: Uploading binary stream (${percent}%)...`);
+            } else if (stage === 'uploading_reference') {
+              statusDossier.innerHTML = renderIndeterminateLoader('Stage 1/3: Uploading reference comparison asset...');
+            } else if (stage === 'initializing') {
+              statusDossier.innerHTML = renderIndeterminateLoader('Stage 2/3: Registering SHA-256 fingerprint & initiating analysis jobs...');
+            }
+          }
+        });
+
+        activeInvestigationId = investigation.id;
+        Toast.success('Asset authenticated & investigation queued.');
+
+        statusDossier.innerHTML = `
+          <div class="card p-4" style="background:var(--color-surface-subtle);border-left:4px solid var(--color-teal);">
+            <div class="d-flex items-center justify-between mb-2">
+              <span class="badge badge-pending">Analysis In Flight</span>
+              <span class="text-xs font-mono text-muted">${investigation.id}</span>
+            </div>
+            <div class="text-xs mb-2"><strong>SHA-256:</strong> <code class="font-mono">${asset.sha256Hash}</code></div>
+            <div class="text-xs text-secondary mb-3" id="liveJobProgressText">Dispatching jobs to AI Forensic &amp; Research Engines...</div>
+            <div class="progress mb-2" style="height:6px;background:var(--color-border);border-radius:3px;overflow:hidden;">
+              <div class="progress-bar" id="liveJobProgressBar" style="width:15%;height:100%;background:var(--color-teal);transition:width 0.4s ease;"></div>
+            </div>
+          </div>
+        `;
+
+        // Start real status polling
+        stopPollingFn = InvestigationService.pollInvestigationStatus(investigation.id, (status) => {
+          const total = status.totalJobs || 1;
+          const completed = status.completedJobs || 0;
+          const percent = Math.min(100, Math.round((completed / total) * 100));
+
+          const bar = document.querySelector('#liveJobProgressBar');
+          const txt = document.querySelector('#liveJobProgressText');
+
+          if (bar) bar.style.width = `${Math.max(15, percent)}%`;
+          if (txt) txt.textContent = `Completed ${completed} of ${total} forensic jobs (${status.processingStatus || 'PROCESSING'})...`;
+
+          if (status.processingStatus === 'COMPLETED') {
+            stopPollingFn = null;
+            startBtn.disabled = false;
+            cancelBtn.disabled = true;
+
+            const assessmentMap = {
+              'VERIFIED_PROVENANCE': 'badge-verified',
+              'INTEGRITY_VERIFIED': 'badge-verified',
+              'INTEGRITY_MISMATCH': 'badge-mismatch',
+              'POTENTIALLY_MANIPULATED': 'badge-suspicious',
+              'POTENTIALLY_MISLEADING': 'badge-suspicious',
+              'UNVERIFIED': 'badge-unverified',
+              'INCONCLUSIVE': 'badge-inconclusive'
+            };
+            const badgeClass = assessmentMap[status.authenticityAssessment] || 'badge-unverified';
+
+            statusDossier.innerHTML = `
+              <div class="card p-5" style="border-left:4px solid var(--color-teal);">
+                <div class="d-flex items-center justify-between flex-wrap gap-2 mb-3">
+                  <span class="badge ${badgeClass}" style="font-size:12px;padding:4px 8px;">
+                    ${status.authenticityAssessment || 'Completed'}
+                  </span>
+                  <span class="text-xs font-mono text-muted">${investigation.id}</span>
+                </div>
+                <h4 class="text-base font-bold mb-1">${title || file.name}</h4>
+                <p class="text-xs text-secondary mb-3">
+                  All ${status.totalJobs || 6} forensic analysis and provenance jobs executed successfully across Python AI and Research microservices.
+                </p>
+                <div class="d-flex gap-2">
+                  <a href="results.html?id=${investigation.id}" class="btn btn-primary btn-sm">
+                    <i data-lucide="file-search"></i> View Full Investigation Dossier
+                  </a>
+                  <a href="/api/v1/reports/${investigation.id}/download?format=pdf" target="_blank" class="btn btn-outline btn-sm">
+                    <i data-lucide="download"></i> Download Audit PDF
+                  </a>
+                </div>
+              </div>
+            `;
+            Toast.success('Investigation and forensic synthesis complete!');
+            if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons({ root: statusDossier });
+          } else if (status.processingStatus === 'FAILED') {
+            stopPollingFn = null;
+            startBtn.disabled = false;
+            cancelBtn.disabled = true;
+
+            statusDossier.innerHTML = `
+              <div class="alert alert-danger">
+                <strong>Analysis Incomplete:</strong> One or more analysis jobs failed during execution.
+                <div class="mt-2">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnRetryJobs">Retry Failed Jobs</button>
+                </div>
+              </div>
+            `;
+            document.querySelector('#btnRetryJobs')?.addEventListener('click', async () => {
+              try {
+                await InvestigationService.retryFailedJobs(investigation.id);
+                Toast.info('Re-queued failed jobs for processing.');
+              } catch (e) {
+                Toast.error(e.message || 'Retry failed.');
+              }
+            });
+          }
+        });
+
+      } catch (err) {
+        statusDossier.innerHTML = renderServiceUnavailableState({
+          serviceName: 'Backend Investigation Engine (/api/v1/investigations)'
+        });
+        Toast.error(err.message || 'Service offline.');
+        startBtn.disabled = false;
+        cancelBtn.disabled = true;
+      } finally {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+      }
+    });
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

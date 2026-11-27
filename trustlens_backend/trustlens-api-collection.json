@@ -1,0 +1,336 @@
+{
+  "info": {
+    "name": "TrustLens Backend API Collection",
+    "description": "Production-grade REST API requests for TrustLens Multimodal Digital Content Authentication and Provenance Verification System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "1. Fetch CSRF Token",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/csrf"
+          }
+        },
+        {
+          "name": "2. Register User",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"investigator@trustlens.internal\",\n  \"password\": \"SecuReP@ssw0rd!2026\",\n  \"firstName\": \"Alex\",\n  \"lastName\": \"Vance\"\n}"
+            }
+          }
+        },
+        {
+          "name": "3. Login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"investigator@trustlens.internal\",\n  \"password\": \"SecuReP@ssw0rd!2026\"\n}"
+            }
+          }
+        },
+        {
+          "name": "4. Current Authenticated User",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "5. Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Digital Assets",
+      "item": [
+        {
+          "name": "Upload Asset",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/assets",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file" },
+                { "key": "visibility", "value": "PRIVATE", "type": "text" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Asset by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/assets/{{assetId}}"
+          }
+        },
+        {
+          "name": "Download Asset File",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/assets/{{assetId}}/download"
+          }
+        },
+        {
+          "name": "Create Asset Version",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/assets/{{assetId}}/versions",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file" },
+                { "key": "changeSummary", "value": "Cleaned up watermark and re-rendered", "type": "text" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Asset Version History",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/assets/{{assetId}}/versions"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Investigations",
+      "item": [
+        {
+          "name": "Create Investigation",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/investigations",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assetId\": \"{{assetId}}\",\n  \"title\": \"Verification of Degree Certificate\",\n  \"contentCategory\": \"DOCUMENT\",\n  \"userClaimContext\": \"Candidate claims document was issued by State University in 2024.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List My Investigations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/investigations"
+          }
+        },
+        {
+          "name": "Get Investigation Status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/investigations/{{investigationId}}/status"
+          }
+        },
+        {
+          "name": "Get Investigation Evidence",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/investigations/{{investigationId}}/evidence"
+          }
+        },
+        {
+          "name": "Get Investigation Results",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/investigations/{{investigationId}}/results"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Provenance Engine",
+      "item": [
+        {
+          "name": "Get Provenance Timeline",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/provenance/{{assetId}}/timeline"
+          }
+        },
+        {
+          "name": "Get Provenance Graph",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/provenance/{{assetId}}/graph"
+          }
+        },
+        {
+          "name": "Validate Provenance Hash Chain",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/provenance/{{assetId}}/validate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Direct Verification",
+      "item": [
+        {
+          "name": "Cryptographic Hash Check",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/verification/hash",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assetId\": \"{{assetId}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PDF Signature Verification",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/verification/signature",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assetId\": \"{{assetId}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "QR Code Extraction",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/verification/qr",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"assetId\": \"{{assetId}}\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trusted Issuers",
+      "item": [
+        {
+          "name": "Submit Issuer Application",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/issuers/applications",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"organizationName\": \"National University\",\n  \"organizationType\": \"UNIVERSITY\",\n  \"officialEmail\": \"registrar@natuniv.ac.in\",\n  \"website\": \"https://natuniv.ac.in\",\n  \"registrationIdentifier\": \"UGC-NAT-2026\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Register Official Document",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/issuers/documents",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documentIdentifier\": \"CERT-2024-99881\",\n  \"documentCategory\": \"DEGREE_CERTIFICATE\",\n  \"recipientReference\": \"STUDENT-HASH-7761\",\n  \"assetId\": \"{{assetId}}\",\n  \"issueDate\": \"2024-06-15\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Public Verification Query",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/verification/public/{{documentId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports & Notifications",
+      "item": [
+        {
+          "name": "Get Report JSON",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reports/{{investigationId}}"
+          }
+        },
+        {
+          "name": "Download PDF Report",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reports/{{investigationId}}/download?format=pdf"
+          }
+        },
+        {
+          "name": "Get User Notifications",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/notifications"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Administration",
+      "item": [
+        {
+          "name": "Get Dashboard Statistics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/stats"
+          }
+        },
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/users"
+          }
+        },
+        {
+          "name": "Get Audit Logs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/audit-logs"
+          }
+        },
+        {
+          "name": "Get System Health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/system-health"
+          }
+        }
+      ]
+    }
+  ]
+}

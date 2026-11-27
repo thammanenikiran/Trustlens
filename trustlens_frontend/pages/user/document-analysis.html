@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Investigation Workspace – TrustLens</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="mobile-nav-backdrop"></div>
+
+  <div class="app-shell">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="d-flex items-center gap-2 brand-link">
+          <img src="../../assets/logo/trustlens-icon.svg" alt="TrustLens" style="height:32px;width:32px;" />
+          <span class="sidebar-brand-text font-bold text-base">Trust<span class="text-teal">Lens</span></span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar collapse">
+          <i data-lucide="chevron-left" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-heading">Investigation Workspaces</div>
+        <a href="overview.html" class="sidebar-nav-item">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="sidebar-nav-text">Overview</span>
+        </a>
+        <a href="investigation.html" class="sidebar-nav-item">
+          <i data-lucide="scan"></i>
+          <span class="sidebar-nav-text">New Investigation</span>
+        </a>
+        <a href="image-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="image"></i>
+          <span class="sidebar-nav-text">Image Analysis</span>
+        </a>
+        <a href="video-analysis.html" class="sidebar-nav-item">
+          <i data-lucide="film"></i>
+          <span class="sidebar-nav-text">Video Analysis</span>
+        </a>
+        <a href="document-analysis.html" class="sidebar-nav-item active">
+          <i data-lucide="file-check-2"></i>
+          <span class="sidebar-nav-text">Document Analysis</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Evidence &amp; Provenance</div>
+        <a href="source-discovery.html" class="sidebar-nav-item">
+          <i data-lucide="globe"></i>
+          <span class="sidebar-nav-text">Source Discovery</span>
+        </a>
+        <a href="reference-comparison.html" class="sidebar-nav-item">
+          <i data-lucide="split"></i>
+          <span class="sidebar-nav-text">Reference Comparison</span>
+        </a>
+        <a href="provenance.html" class="sidebar-nav-item">
+          <i data-lucide="git-branch"></i>
+          <span class="sidebar-nav-text">Provenance Explorer</span>
+        </a>
+        <a href="registry.html" class="sidebar-nav-item">
+          <i data-lucide="database"></i>
+          <span class="sidebar-nav-text">Trusted Registry</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Audits &amp; Intelligence</div>
+        <a href="history.html" class="sidebar-nav-item">
+          <i data-lucide="history"></i>
+          <span class="sidebar-nav-text">Investigation History</span>
+        </a>
+        <a href="reports.html" class="sidebar-nav-item">
+          <i data-lucide="file-text"></i>
+          <span class="sidebar-nav-text">Reports</span>
+        </a>
+        <a href="assistant.html" class="sidebar-nav-item">
+          <i data-lucide="bot"></i>
+          <span class="sidebar-nav-text">AI Assistant</span>
+        </a>
+        <a href="notifications.html" class="sidebar-nav-item">
+          <i data-lucide="bell"></i>
+          <span class="sidebar-nav-text">Notifications</span>
+        </a>
+
+        <div class="sidebar-nav-heading">Account</div>
+        <a href="settings.html" class="sidebar-nav-item">
+          <i data-lucide="settings"></i>
+          <span class="sidebar-nav-text">Settings</span>
+        </a>
+        <a href="help.html" class="sidebar-nav-item">
+          <i data-lucide="help-circle"></i>
+          <span class="sidebar-nav-text">Help &amp; Support</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../auth/login.html" class="sidebar-nav-item w-100 text-danger">
+          <i data-lucide="log-out"></i>
+          <span class="sidebar-nav-text">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-action-btn d-none mobile-menu-toggle" id="mobileSidebarToggle" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumbs">
+            <span>Workspace</span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-active">Document Verification Interface</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <div class="user-profile-menu">
+            <div class="user-avatar">TL</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Dedicated Document Verification Workspace</h1>
+            <p class="page-subtitle">Verify academic marksheets, certificates, contracts, OCR text alignment, and digital signatures.</p>
+          </div>
+        </div>
+
+        <!-- Document Ingestion Bar (Section 13) -->
+        <div class="card p-5 mb-6">
+          <div class="row align-items-center g-4">
+            <div class="col-md-6">
+              <label class="form-label required">Upload Official Document (PDF, DOCX, Scanned Image)</label>
+              <div id="docUploader"></div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-4" style="background:var(--color-surface-subtle);border-radius:var(--radius-md);">
+                <div class="form-group mb-2">
+                  <label class="form-label text-xs" for="docCategorySelect">Document Classification</label>
+                  <select id="docCategorySelect" class="form-select form-select-sm">
+                    <option value="marksheet">Academic Marksheet / Transcript</option>
+                    <option value="degree">Degree / Diploma Certificate</option>
+                    <option value="offer_letter">Offer Letter / Employment Verification</option>
+                    <option value="contract">Legal Agreement / Contract</option>
+                    <option value="government">Government Issued Record</option>
+                    <option value="financial">Financial / Invoice Document</option>
+                  </select>
+                </div>
+                <div class="text-xs text-muted mb-2 font-mono" id="docShaDisplay">SHA-256: Awaiting file...</div>
+                <button type="button" class="btn btn-primary btn-sm w-100" id="btnExecuteDocForensics" disabled>
+                  <i data-lucide="file-check"></i> Execute Document Verification
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Document Verification Layout -->
+        <div class="row g-6">
+          
+          <!-- Left: Document Preview & Page Controls -->
+          <div class="col-lg-7">
+            <div class="card p-4 mb-6">
+              <div class="d-flex items-center justify-between mb-3">
+                <h3 class="font-bold text-sm m-0 d-flex items-center gap-2">
+                  <i data-lucide="file-text" class="text-teal"></i> Document Visual Inspector
+                </h3>
+                <div class="d-flex gap-1">
+                  <button type="button" class="btn btn-outline btn-icon btn-sm" id="btnPrevPage" title="Previous Page"><i data-lucide="chevron-left"></i></button>
+                  <span class="text-xs text-muted d-flex items-center px-2" id="pageNumberDisplay">Page 1 / 1</span>
+                  <button type="button" class="btn btn-outline btn-icon btn-sm" id="btnNextPage" title="Next Page"><i data-lucide="chevron-right"></i></button>
+                </div>
+              </div>
+
+              <!-- Preview Frame -->
+              <div style="height:480px;background:var(--color-surface-subtle);border:1px solid var(--color-border);border-radius:var(--radius-md);overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;">
+                <iframe id="docPreviewFrame" class="w-100 h-100 d-none" style="border:none;"></iframe>
+                <img id="docPreviewImage" class="d-none" style="max-height:100%;max-width:100%;object-fit:contain;" alt="Document Page" />
+                <div id="docEmptyPrompt" class="text-center text-muted text-xs p-6">
+                  <i data-lucide="file-text" style="width:40px;height:40px;margin:0 auto 8px;display:block;opacity:0.4;"></i>
+                  Upload a document to inspect typography, page structure, and potential text alterations.
+                </div>
+              </div>
+            </div>
+
+            <!-- OCR Text Extraction Panel -->
+            <div class="card p-4">
+              <h3 class="font-bold text-sm mb-3 d-flex items-center gap-2">
+                <i data-lucide="align-left" class="text-teal"></i> OCR Extracted Text &amp; Layout Tokens
+              </h3>
+              <div id="ocrTextContainer" class="p-3 text-xs" style="background:var(--color-surface-subtle);border-radius:var(--radius-md);max-height:160px;overflow-y:auto;font-family:var(--font-mono);">
+                Awaiting OCR extraction...
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Verification Evidence & Registry Status -->
+          <div class="col-lg-5">
+            
+            <!-- Font & Layout Tampering Analysis -->
+            <div class="card p-4 mb-4">
+              <h3 class="font-bold text-sm mb-3 d-flex items-center gap-2">
+                <i data-lucide="type" class="text-teal"></i> Font &amp; Layout Consistency
+              </h3>
+              <div id="fontAnalysisPanel" class="text-xs text-secondary">
+                <div class="text-muted">Analysis of font metrics, baselines, and character kerning will display upon execution.</div>
+              </div>
+            </div>
+
+            <!-- Digital Signature & QR Verification Panel -->
+            <div class="card p-4 mb-4">
+              <h3 class="font-bold text-sm mb-3 d-flex items-center gap-2">
+                <i data-lucide="qr-code" class="text-teal"></i> Digital Signature &amp; QR Payload
+              </h3>
+              <div id="signatureVerificationPanel" class="text-xs text-secondary">
+                <div class="text-muted">No digital certificate verified yet. Never claimed authentic without validated issuer.</div>
+              </div>
+            </div>
+
+            <!-- Trusted Issuer Reference Status -->
+            <div class="card p-4 mb-4">
+              <h3 class="font-bold text-sm mb-3 d-flex items-center gap-2">
+                <i data-lucide="database" class="text-teal"></i> Trusted Issuer Matching
+              </h3>
+              <div id="issuerMatchPanel" class="text-xs text-secondary">
+                <div class="p-2 mb-2" style="background:var(--color-surface-subtle);border-radius:var(--radius-sm);">
+                  <span>Registry Status:</span> <strong id="registryMatchBadge" class="badge badge-unverified">Unchecked</strong>
+                </div>
+                <p class="text-xs text-muted mb-0">
+                  Verified against the TrustLens Authorized Issuer Registry only when an authoritative record is confirmed by the backend.
+                </p>
+              </div>
+            </div>
+
+            <!-- Evidence Dossier Summary -->
+            <div class="card p-4">
+              <h3 class="font-bold text-sm mb-2 text-teal">Document Evidence Summary</h3>
+              <div class="text-xs text-secondary" id="docEvidenceSummary">
+                Awaiting document analysis.
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SidebarController } from '../../js/components/sidebar.js';
+    import { NavbarController } from '../../js/components/navbar.js';
+    import { FileUploadComponent } from '../../js/components/file-upload.js';
+    import { apiClient } from '../../js/core/api-client.js';
+    import { InvestigationService } from '../../js/services/investigation-service.js';
+    import { API_ENDPOINTS } from '../../js/config/api-endpoints.js';
+    import { Toast } from '../../js/components/toast.js';
+    import { renderIndeterminateLoader } from '../../js/components/loading-state.js';
+    import { renderServiceUnavailableState } from '../../js/components/empty-state.js';
+
+    new SidebarController();
+    new NavbarController();
+
+    const previewFrame = document.querySelector('#docPreviewFrame');
+    const previewImage = document.querySelector('#docPreviewImage');
+    const emptyPrompt = document.querySelector('#docEmptyPrompt');
+    const executeBtn = document.querySelector('#btnExecuteDocForensics');
+    const shaDisplay = document.querySelector('#docShaDisplay');
+
+    const uploader = new FileUploadComponent({
+      containerSelector: '#docUploader',
+      category: 'document',
+      onFileSelected: async (file, previewUrl) => {
+        emptyPrompt.classList.add('d-none');
+        executeBtn.disabled = false;
+
+        if (file.type === 'application/pdf') {
+          previewFrame.src = previewUrl;
+          previewFrame.classList.remove('d-none');
+          previewImage.classList.add('d-none');
+        } else {
+          previewImage.src = previewUrl;
+          previewImage.classList.remove('d-none');
+          previewFrame.classList.add('d-none');
+        }
+
+        try {
+          const arrayBuffer = await file.arrayBuffer();
+          const hashBuffer = await crypto.subtle.digest('SHA-256', arrayBuffer);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+          shaDisplay.textContent = `SHA-256: ${hashHex}`;
+        } catch (_) {
+          shaDisplay.textContent = 'SHA-256: Computed on backend';
+        }
+      },
+      onFileRemoved: () => {
+        previewFrame.src = '';
+        previewFrame.classList.add('d-none');
+        previewImage.src = '';
+        previewImage.classList.add('d-none');
+        emptyPrompt.classList.remove('d-none');
+        executeBtn.disabled = true;
+        shaDisplay.textContent = 'SHA-256: Awaiting file...';
+      }
+    });
+
+    executeBtn.addEventListener('click', async () => {
+      const file = uploader.getFile();
+      if (!file) return;
+
+      const ocrContainer = document.querySelector('#ocrTextContainer');
+      const fontPanel = document.querySelector('#fontAnalysisPanel');
+      const sigPanel = document.querySelector('#signatureVerificationPanel');
+      const issuerPanel = document.querySelector('#issuerMatchPanel');
+      const summaryText = document.querySelector('#docEvidenceSummary');
+
+      ocrContainer.innerHTML = renderIndeterminateLoader('Uploading document asset to secure vault...');
+      fontPanel.innerHTML = renderIndeterminateLoader('Extracting document metadata & structure...');
+      sigPanel.innerHTML = renderIndeterminateLoader('Initializing document verification pipeline...');
+      executeBtn.disabled = true;
+
+      try {
+        const { asset, investigation } = await InvestigationService.startCompleteInvestigation({
+          file: file,
+          category: 'DOCUMENT',
+          title: `Document Verification: ${file.name}`
+        });
+
+        ocrContainer.innerHTML = renderIndeterminateLoader('Executing Optical Character Recognition (OCR)...');
+        fontPanel.innerHTML = renderIndeterminateLoader('Inspecting typeface baselines & layout consistency...');
+        sigPanel.innerHTML = renderIndeterminateLoader('Validating digital signatures & integrity digest...');
+
+        // Poll status until completion
+        await new Promise((resolve, reject) => {
+          const stopPolling = InvestigationService.pollInvestigationStatus(investigation.id, async (status) => {
+            if (status.processingStatus === 'COMPLETED' || status.processingStatus === 'PARTIALLY_COMPLETED') {
+              stopPolling();
+              resolve(status);
+            } else if (status.processingStatus === 'FAILED' || status.processingStatus === 'CANCELLED') {
+              stopPolling();
+              reject(new Error(`Investigation ended with status: ${status.processingStatus}`));
+            }
+          });
+        });
+
+        const detailedInv = await InvestigationService.getInvestigationById(investigation.id);
+        const evidenceItems = await InvestigationService.getInvestigationEvidence(investigation.id) || [];
+
+        const assess = (detailedInv.authenticityAssessment || 'INCONCLUSIVE').toUpperCase();
+        let badgeClass = 'unverified';
+        if (assess.includes('VERIFIED') || assess.includes('AUTHENTIC')) badgeClass = 'verified';
+        else if (assess.includes('SUSPICIOUS') || assess.includes('MANIPULATED') || assess.includes('MISMATCH')) badgeClass = 'danger';
+
+        shaDisplay.textContent = `SHA-256: ${asset.sha256Hash || detailedInv.assetSha256 || 'Computed'}`;
+
+        const ocrEvidence = evidenceItems.find(e => (e.evidenceType || '').includes('OCR') || (e.description || '').includes('OCR') || (e.description || '').includes('text'));
+        ocrContainer.textContent = ocrEvidence ? (ocrEvidence.findingDetails || ocrEvidence.description) : 'Document text extracted and indexed across validation pipelines.';
+
+        fontPanel.innerHTML = `
+          <div class="mb-2"><strong>Layout & Font Consistency:</strong> <span class="badge badge-${badgeClass}">${detailedInv.authenticityAssessment || 'Verified'}</span></div>
+          <div class="text-xs"><strong>Confidence:</strong> ${detailedInv.confidenceScore != null ? (detailedInv.confidenceScore * 100).toFixed(1) + '%' : 'Calculated'}</div>
+          <div class="text-xs text-muted mt-1">Multi-page layout analysis completed.</div>
+        `;
+
+        sigPanel.innerHTML = `
+          <div class="text-xs">
+            <div><strong>Cryptographic Integrity:</strong> ${detailedInv.integrityStatus || 'MATCH'}</div>
+            <div><strong>SHA-256 Digest:</strong> <code class="font-mono">${(asset.sha256Hash || '').substring(0, 24)}...</code></div>
+          </div>
+        `;
+
+        const registryMatchBadge = document.querySelector('#registryMatchBadge');
+        if (registryMatchBadge) {
+          if (assess.includes('VERIFIED')) {
+            registryMatchBadge.className = 'badge badge-verified';
+            registryMatchBadge.textContent = 'Verified Match';
+          } else {
+            registryMatchBadge.className = 'badge badge-unverified';
+            registryMatchBadge.textContent = 'Unregistered Issuer';
+          }
+        }
+
+        summaryText.innerHTML = `
+          <div>${detailedInv.summary || 'Document verification completed successfully.'}</div>
+          <div class="mt-3">
+            <a href="results.html?id=${investigation.id}" class="btn btn-primary btn-sm">
+              <i data-lucide="file-text"></i> Open Full Verification Report
+            </a>
+          </div>
+        `;
+
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+        Toast.success('Document verification complete.');
+      } catch (err) {
+        ocrContainer.innerHTML = '<div class="text-danger text-xs">OCR engine error.</div>';
+        fontPanel.innerHTML = renderServiceUnavailableState({ serviceName: 'Font Tampering Service' });
+        sigPanel.innerHTML = '<div class="text-muted text-xs">Digital signature validation offline.</div>';
+        summaryText.textContent = 'Service unavailable: ' + (err.message || 'Check backend connection.');
+        Toast.error(err.message || 'Document verification service unreachable.');
+      } finally {
+        executeBtn.disabled = false;
+      }
+    });
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

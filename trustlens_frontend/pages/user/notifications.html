@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications &amp; Security Alerts – TrustLens</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="mobile-nav-backdrop"></div>
+
+  <div class="app-shell">
+    
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="d-flex items-center gap-2 brand-link">
+          <img src="../../assets/logo/trustlens-icon.svg" alt="TrustLens" style="height:32px;width:32px;" />
+          <span class="sidebar-brand-text font-bold text-base">Trust<span class="text-teal">Lens</span></span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar collapse">
+          <i data-lucide="chevron-left" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-heading">Investigation Workspaces</div>
+        <a href="overview.html" class="sidebar-nav-item"><i data-lucide="layout-dashboard"></i><span class="sidebar-nav-text">Overview</span></a>
+        <a href="investigation.html" class="sidebar-nav-item"><i data-lucide="scan"></i><span class="sidebar-nav-text">New Investigation</span></a>
+        <a href="image-analysis.html" class="sidebar-nav-item"><i data-lucide="image"></i><span class="sidebar-nav-text">Image Analysis</span></a>
+        <a href="video-analysis.html" class="sidebar-nav-item"><i data-lucide="film"></i><span class="sidebar-nav-text">Video Analysis</span></a>
+        <a href="document-analysis.html" class="sidebar-nav-item"><i data-lucide="file-check-2"></i><span class="sidebar-nav-text">Document Analysis</span></a>
+
+        <div class="sidebar-nav-heading">Evidence &amp; Provenance</div>
+        <a href="source-discovery.html" class="sidebar-nav-item"><i data-lucide="globe"></i><span class="sidebar-nav-text">Source Discovery</span></a>
+        <a href="reference-comparison.html" class="sidebar-nav-item"><i data-lucide="split"></i><span class="sidebar-nav-text">Reference Comparison</span></a>
+        <a href="provenance.html" class="sidebar-nav-item"><i data-lucide="git-branch"></i><span class="sidebar-nav-text">Provenance Explorer</span></a>
+        <a href="registry.html" class="sidebar-nav-item"><i data-lucide="database"></i><span class="sidebar-nav-text">Trusted Registry</span></a>
+
+        <div class="sidebar-nav-heading">Audits &amp; Intelligence</div>
+        <a href="history.html" class="sidebar-nav-item"><i data-lucide="history"></i><span class="sidebar-nav-text">Investigation History</span></a>
+        <a href="reports.html" class="sidebar-nav-item"><i data-lucide="file-text"></i><span class="sidebar-nav-text">Reports</span></a>
+        <a href="assistant.html" class="sidebar-nav-item"><i data-lucide="bot"></i><span class="sidebar-nav-text">AI Assistant</span></a>
+        <a href="notifications.html" class="sidebar-nav-item active"><i data-lucide="bell"></i><span class="sidebar-nav-text">Notifications</span></a>
+
+        <div class="sidebar-nav-heading">Account</div>
+        <a href="settings.html" class="sidebar-nav-item"><i data-lucide="settings"></i><span class="sidebar-nav-text">Settings</span></a>
+        <a href="help.html" class="sidebar-nav-item"><i data-lucide="help-circle"></i><span class="sidebar-nav-text">Help &amp; Support</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../auth/login.html" class="sidebar-nav-item w-100 text-danger"><i data-lucide="log-out"></i><span class="sidebar-nav-text">Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-action-btn d-none mobile-menu-toggle" id="mobileSidebarToggle" aria-label="Open menu"><i data-lucide="menu"></i></button>
+          <div class="breadcrumbs"><span>Workspace</span><span class="breadcrumb-separator">/</span><span class="breadcrumb-active">Notifications</span></div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+          <div class="user-profile-menu"><div class="user-avatar">TL</div></div>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Notifications &amp; Security Alerts</h1>
+            <p class="page-subtitle">Real-time alerts regarding investigation completions, registry updates, and integrity mismatches.</p>
+          </div>
+        </div>
+
+        <div class="card p-0" id="notificationsContainer">
+          <!-- Populated from backend API or rendered with honest empty state -->
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SidebarController } from '../../js/components/sidebar.js';
+    import { NavbarController } from '../../js/components/navbar.js';
+    import { apiClient } from '../../js/core/api-client.js';
+    import { API_ENDPOINTS } from '../../js/config/api-endpoints.js';
+    import { renderEmptyState } from '../../js/components/empty-state.js';
+
+    new SidebarController();
+    new NavbarController();
+
+    const container = document.querySelector('#notificationsContainer');
+
+    async function loadNotifications() {
+      try {
+        const res = await apiClient.get(API_ENDPOINTS.NOTIFICATIONS.BASE);
+        if (res && res.items && res.items.length > 0) {
+          container.innerHTML = `
+            <div class="d-flex flex-column divide-y">
+              ${res.items.map(item => `
+                <div class="p-4 d-flex items-start gap-3">
+                  <div class="badge badge-${item.type === 'alert' ? 'mismatch' : 'verified'} mt-1">
+                    <i data-lucide="${item.type === 'alert' ? 'alert-octagon' : 'bell'}" style="width:12px;height:12px;"></i>
+                  </div>
+                  <div class="flex-grow-1">
+                    <div class="font-bold text-sm text-primary">${item.title}</div>
+                    <p class="text-xs text-secondary m-0 mt-1">${item.message}</p>
+                    <span class="text-xs text-muted mt-1 d-block">${item.timestamp}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          container.innerHTML = renderEmptyState({
+            icon: 'bell-off',
+            title: 'No Active Notifications',
+            description: 'You have no unread security notifications or investigation alerts.'
+          });
+        }
+      } catch (err) {
+        container.innerHTML = renderEmptyState({
+          icon: 'bell-off',
+          title: 'Notification Service Offline',
+          description: 'Unable to synchronize notifications with the backend service.'
+        });
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons({ root: container });
+      }
+    }
+
+    loadNotifications();
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

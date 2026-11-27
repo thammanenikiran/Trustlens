@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register Authoritative Document – TrustLens Issuer</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/trustlens-icon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/base.css" />
+  <link rel="stylesheet" href="../../css/themes.css" />
+  <link rel="stylesheet" href="../../css/layout.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/utilities.css" />
+  <link rel="stylesheet" href="../../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="mobile-nav-backdrop"></div>
+
+  <div class="app-shell">
+    
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="d-flex items-center gap-2 brand-link">
+          <img src="../../assets/logo/trustlens-icon.svg" alt="TrustLens" style="height:32px;width:32px;" />
+          <span class="sidebar-brand-text font-bold text-base">Trust<span class="text-teal">Issuer</span></span>
+        </a>
+        <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar collapse"><i data-lucide="chevron-left" style="width:16px;height:16px;"></i></button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-heading">Issuer Administration</div>
+        <a href="overview.html" class="sidebar-nav-item"><i data-lucide="layout-dashboard"></i><span class="sidebar-nav-text">Overview</span></a>
+        <a href="register-document.html" class="sidebar-nav-item active"><i data-lucide="file-plus"></i><span class="sidebar-nav-text">Register Document</span></a>
+        <a href="bulk-registration.html" class="sidebar-nav-item"><i data-lucide="upload-cloud"></i><span class="sidebar-nav-text">Bulk Registration</span></a>
+        <a href="registered-documents.html" class="sidebar-nav-item"><i data-lucide="folder-check"></i><span class="sidebar-nav-text">Registered Documents</span></a>
+        <a href="verification-requests.html" class="sidebar-nav-item"><i data-lucide="clipboard-check"></i><span class="sidebar-nav-text">Verification Requests</span></a>
+        <a href="revoked-documents.html" class="sidebar-nav-item"><i data-lucide="file-x"></i><span class="sidebar-nav-text">Revoked Documents</span></a>
+
+        <div class="sidebar-nav-heading">Organization</div>
+        <a href="organization-profile.html" class="sidebar-nav-item"><i data-lucide="building"></i><span class="sidebar-nav-text">Organization Profile</span></a>
+        <a href="reports.html" class="sidebar-nav-item"><i data-lucide="file-text"></i><span class="sidebar-nav-text">Reports</span></a>
+        <a href="settings.html" class="sidebar-nav-item"><i data-lucide="settings"></i><span class="sidebar-nav-text">Settings</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../auth/login.html" class="sidebar-nav-item w-100 text-danger"><i data-lucide="log-out"></i><span class="sidebar-nav-text">Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-action-btn d-none mobile-menu-toggle" id="mobileSidebarToggle" aria-label="Open menu"><i data-lucide="menu"></i></button>
+          <div class="breadcrumbs">
+            <span>Issuer Portal</span><span class="breadcrumb-separator">/</span><span class="breadcrumb-active">Register Document</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="topbar-action-btn theme-toggle-btn" aria-label="Toggle theme"><i data-lucide="moon"></i></button>
+          <div class="user-profile-menu"><div class="user-avatar" style="background:#064E3B;color:#34D399;">UN</div></div>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Register Authoritative Document</h1>
+            <p class="page-subtitle">Publish official academic marksheets or certificates with immutable SHA-256 seals.</p>
+          </div>
+        </div>
+
+        <div class="row g-6" style="max-width:960px;">
+          <div class="col-lg-7">
+            <div class="card p-6">
+              <form id="issuerRegisterForm" novalidate>
+                <div class="form-group">
+                  <label class="form-label required" for="issuerDocTitle">Document Title</label>
+                  <input type="text" id="issuerDocTitle" class="form-control" placeholder="e.g. Master of Science Degree Transcript" required />
+                </div>
+
+                <div class="row">
+                  <div class="col-sm-6 form-group">
+                    <label class="form-label required" for="issuerDocCategory">Category</label>
+                    <select id="issuerDocCategory" class="form-select" required>
+                      <option value="academic_transcript" selected>Academic Marksheet / Transcript</option>
+                      <option value="degree_certificate">Degree Certificate</option>
+                      <option value="diploma">Professional Diploma</option>
+                      <option value="institutional_contract">Institutional Contract</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-6 form-group">
+                    <label class="form-label required" for="issuerDocNumber">Certificate / Roll Number</label>
+                    <input type="text" id="issuerDocNumber" class="form-control" placeholder="e.g. CS-2024-9982" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label required" for="studentHolderName">Credential Holder / Student Name</label>
+                  <input type="text" id="studentHolderName" class="form-control" placeholder="e.g. Johnathan Doe" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label required">Official Document Binary (PDF or TIFF)</label>
+                  <div id="issuerFileUploader"></div>
+                </div>
+
+                <div class="consent-notice-box text-xs mb-4">
+                  <strong>Registrar Attestation:</strong> By submitting, you certify that this document has been officially conferred by the institution and will be recorded into the TrustLens immutable verification ledger.
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100" id="btnSubmitDoc">
+                  <i data-lucide="shield-check"></i> Register to Trusted Ledger
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card p-5 mb-4">
+              <h3 class="font-bold text-sm mb-2 text-teal">Attestation Protocol</h3>
+              <p class="text-xs text-secondary leading-relaxed mb-3">
+                When registered, the backend computes an immutable SHA-256 digest, embeds optional C2PA manifest assertions, and issues a cryptographically signed QR verification token.
+              </p>
+              <ul class="text-xs text-muted d-flex flex-column gap-2 mb-0">
+                <li>&bull; Instant public verification via QR code</li>
+                <li>&bull; Direct API queries for employer background checks</li>
+                <li>&bull; Irreversible audit log for registrar accountability</li>
+              </ul>
+            </div>
+
+            <div class="card p-5" id="issuerRegistrationResult">
+              <h4 class="font-bold text-xs uppercase text-secondary mb-2">Ledger Status</h4>
+              <div class="text-xs text-muted">Awaiting document registration submission.</div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { SidebarController } from '../../js/components/sidebar.js';
+    import { NavbarController } from '../../js/components/navbar.js';
+    import { FileUploadComponent } from '../../js/components/file-upload.js';
+    import { apiClient } from '../../js/core/api-client.js';
+    import { API_ENDPOINTS } from '../../js/config/api-endpoints.js';
+    import { Toast } from '../../js/components/toast.js';
+    import { renderIndeterminateLoader } from '../../js/components/loading-state.js';
+    import { renderServiceUnavailableState } from '../../js/components/empty-state.js';
+
+    new SidebarController();
+    new NavbarController();
+
+    const uploader = new FileUploadComponent({
+      containerSelector: '#issuerFileUploader',
+      category: 'document'
+    });
+
+    const form = document.querySelector('#issuerRegisterForm');
+    const resultBox = document.querySelector('#issuerRegistrationResult');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const file = uploader.getFile();
+      const title = document.querySelector('#issuerDocTitle').value.trim();
+      const docNumber = document.querySelector('#issuerDocNumber').value.trim();
+      const holder = document.querySelector('#studentHolderName').value.trim();
+
+      if (!file || !title || !docNumber || !holder) {
+        Toast.error('Please complete all required fields and upload the official document.');
+        return;
+      }
+
+      resultBox.innerHTML = renderIndeterminateLoader('Recording into immutable institutional ledger...');
+
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('title', title);
+      formData.append('documentNumber', docNumber);
+      formData.append('holderName', holder);
+      formData.append('category', document.querySelector('#issuerDocCategory').value);
+
+      try {
+        const response = await apiClient.post(API_ENDPOINTS.ISSUER.DOCUMENTS, formData);
+        resultBox.innerHTML = `
+          <div class="alert alert-success m-0">
+            <strong>Document Confirmed in Ledger:</strong>
+            <div class="font-mono text-xs mt-1">ID: ${response.id || 'CONFIRMED'}</div>
+            <div class="font-mono text-xs mt-1">Hash: ${response.hash ? response.hash.substring(0, 16) + '...' : 'Verified'}</div>
+          </div>
+        `;
+        Toast.success('Document registered successfully.');
+        form.reset();
+        uploader.clearFile();
+      } catch (err) {
+        resultBox.innerHTML = renderServiceUnavailableState({
+          serviceName: 'Issuer Document Registration Service (/api/v1/issuer/documents)'
+        });
+        Toast.error(err.message || 'Issuer registration service offline.');
+      }
+    });
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
